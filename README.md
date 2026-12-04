@@ -14,10 +14,10 @@ Phạm vi: bản `results/working_labels/` (0 ERROR tự động, 1.409 REVIEW l
 
 | Họ và tên | MSHV | Vai trò | Công việc phụ trách |
 |---|---|---|---|
-| Hoàng Quảng Quyền | 2A202603082 | Technical Lead | Phụ trách kỹ thuật, guideline, pre-label, hiệu chỉnh nhãn, calibration, QC và tổng hợp repository. |
-| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | Triển khai công cụ đối chiếu nhãn, phân tích các chỉ số, tổng hợp kết quả và trình bày báo cáo thực nghiệm. |
-| Hoàng Kim Chi | 2A202603172 | Data Preparation | Tìm kiếm và lựa chọn nguồn video giao thông, cắt clip, trích xuất ảnh và chuẩn bị dữ liệu đầu vào. |
-| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập và lựa chọn video giao thông, cắt clip, trích xuất ảnh và chuẩn bị dữ liệu đầu vào. |
+| Hoàng Quảng Quyền | 2A202603082 | Technical Lead | Xây dựng pipeline Pre-label, AutoFix, tích hợp công cụ và quản lý repository.|
+| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | IAA, phân tích chỉ số, Calibration và tổng hợp báo cáo. |
+| Hoàng Kim Chi | 2A202603172 | Data Preparation | Thu thập dữ liệu, cắt clip, xây dựng Guideline và rà soát nhãn. |
+| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập dữ liệu, trích xuất frame, chuẩn hóa dataset và Final QC |
 
 
 **HOLD · 04/12/2026.** Đã kiểm 200 frame và 2.872 lượt nhãn AutoFix. Trên bản sao làm việc ([`results/working_labels`](results/working_labels)), 6 polygon visible tự giao cùng 1 mốc `outside=1` kế thừa đã được sửa sạch (`INVALID_GEOMETRY: 7 → 0`, `ERROR: 0`) trong khi giữ nguyên bản V4 gốc ([`results/prelabel_v4`](results/prelabel_v4)). Lô vẫn ở trạng thái **HOLD** do thiếu chứng từ nguồn 10/10 clip (`QCD-25`), lệch tên file ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, QC2 ghi nhận 80/80 PASS theo xác nhận của nhóm; chưa xác định phần mẫu private, và 3 đề xuất guideline chờ coach duyệt. [Memo quyết định](decision.md) · [Báo cáo thực nghiệm](final_report.md) · [Báo cáo kiểm tra gói nộp](validation_report.md) · [Kiểm toán bàn giao cuối](FINAL_AUDIT_REPORT.md)
