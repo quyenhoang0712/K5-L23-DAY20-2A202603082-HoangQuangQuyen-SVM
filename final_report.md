@@ -1,6 +1,6 @@
 # Báo cáo cuối kỳ thực hành Day 20 Road/SVM
 
-**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` kế thừa tại `c8` track `14` f17) tự giao. Trong đợt tiếp quản, cả 7 bản ghi tự giao đã được kiểm chứng hình học và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, `80/80` nhãn QC2 đang `PENDING`, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
+**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` mang cùng hình học lỗi tại `c8` track `14` f17) tự giao. Ở bước hiệu chỉnh hình học, cả 7 bản ghi tự giao đã được kiểm chứng trên ảnh gốc/frame liền kề và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, `80/80` nhãn QC2 đang `PENDING`, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
 
 ## Kết quả theo clip
 
