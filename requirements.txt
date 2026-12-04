@@ -2,5 +2,4 @@ Pillow>=10.0.0
 shapely>=2.0.0
 pypdf>=5.0.0
 nbformat>=5.10.0
-# Optional (only needed to regenerate PDF guidelines/slides):
-# reportlab>=4.0.0
+reportlab>=4.0.0

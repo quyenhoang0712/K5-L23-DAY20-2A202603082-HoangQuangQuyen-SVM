@@ -1,23 +1,35 @@
-# Pre-label V4 và tác động của AutoFix
+# Pre-label · Round 1
 
-Mỗi bản có 2.872 lượt nhãn visible trên 200 frame. AutoFix thực hiện 131 thao tác nối track, đưa số track từ 1.215 xuống 1.084 và singleton từ 891 xuống 716. Log ghi 0 thao tác loại track trùng. Đơn vị đếm track khác đơn vị đếm hình tại một frame. [Tổng hợp theo clip](results/prelabel_v4/summary.json) · [Log thao tác](results/prelabel_v4/actions.csv)
+Nguồn số liệu: `results/prelabel_acceptance_c02.json` và `results/package_stats.json`.
 
-| Thành phần | Frame hoàn thành | Nhãn có bằng chứng trong log |
-|---|---:|---|
-| Mask2Former Mapillary Vistas | 200/200 | Vạch, vùng đường, mép, đèn, biển. Một số track mép dùng thêm heuristic biên đường/vỉa hè. |
-| YOLO11m COCO | 200/200 | Chủ yếu đèn. Một track biển ghi đồng thời SAM3 và YOLO11. |
-| SAM3 | 200/200 | Ứng viên biển từ text prompt |
-| YOLOP | 0/200 | Lỗi thiếu module `prefetch_generator` |
+| Mô hình | Frame hoàn tất | Trạng thái |
+| --- | --- | --- |
+| mask2former | 200/200 | hoàn tất |
+| yolop | 0/200 | lỗi |
+| yolo11 | 200/200 | hoàn tất |
+| sam3 | 200/200 | hoàn tất |
 
-Nguồn mô hình được ghi cho từng track Original trong `review_original.csv`. Một track có thể nhận đóng góp của nhiều mô hình. Ngưỡng cấu hình cho biển là 0,35 và cho đèn là 0,20. [Cấu hình](results/prelabel_v4/run_config.json) · [Trạng thái từng mô hình](results/prelabel_v4/model_status.json)
+c02 có 138 track trước khi gán và 23 track trong ann1. Round 1 dùng cùng đầu vào để đo khối lượng sửa và làm rõ ca khó. Kết quả có 4 track giữ nguyên, 60 track cần nối và 3 ca bỏ sót, nên từng người phải rà lại toàn clip.
 
-## Bảng đánh giá pilot của Task 2
+| Thao tác | Track | Trên tổng track gốc |
+| --- | --- | --- |
+| Giữ | 4 | 2.90% |
+| Sửa | 19 | 13.77% |
+| Gộp vào ID khác | 60 | 43.48% |
+| Xóa | 55 | 39.86% |
 
-| Chỉ tiêu theo track | Kết quả có thể báo cáo |
-|---|---|
-| Giữ / sửa / xoá, số lượng và tỷ lệ | N/A. Cả 1.215 dòng Original để trống review_action, gồm 100 dòng pilot_first10=yes (10/clip). Chưa có clip pilot được chọn trong run_config. |
-| Bỏ sót và 3 ví dụ yêu cầu | N/A. Cả 10 missed_original.csv chỉ có tiêu đề. Cần reviewer so ảnh với nhãn để xác định và chỉ rõ track được bổ sung. |
-| ID switch thực trước khi sửa | N/A. Log so sánh ghi thay đổi ánh xạ giữa hai bản máy. |
-| Lựa chọn cho vòng review | Dùng AutoFix làm ứng viên vì còn đủ hình visible sau khi nối. Dùng Original và actions.csv để lần lại ID cũ. Chưa có hồ sơ chốt Round 1 của nhóm. |
+Tỷ lệ bỏ sót trên số track gốc để tham chiếu là 3/138 (2.17%). Mẫu số này gồm cả track sai và track bị tách ID.
 
-Các giá trị `unknown` ở 825/825 đèn, `other` ở 1.253/1.253 biển và `direct` ở 324/324 vùng đường cần được đọc lại trên ảnh. Cả 315 nhãn lane mang solid, white, single. Cờ kiểm tra V4 có 2.189 dòng, một track có thể xuất hiện nhiều dòng. Bản V4 gốc còn 6 polygon `drivable` visible tự giao (+ 1 mốc `outside=1` kế thừa); bản sao làm việc `results/working_labels/` đã sửa sạch về 0 lỗi hình học trong khi giữ nguyên `results/prelabel_v4/` làm hồ sơ gốc. [Bảng cờ V4](results/prelabel_v4/qc_flags.csv) · [Các ca có thể mở lại theo frame](edge_cases.csv) · [Nhật ký sửa hình học](results/final_qc/geometry_fix_log.csv)
+| Lớp | Vị trí bỏ sót |
+| --- | --- |
+| road_curb | Mép dải phân cách trái f0–f19 |
+| road_curb | Mép vỉa hè phải f0–f12 |
+| lane | Vạch L2 f0–f5 |
+
+| Nhóm nhãn sai | Số track | Track |
+| --- | --- | --- |
+| Áo số | 2 | 9, 64 |
+| Đèn trang trí | 6 | 22, 23, 25, 145, 150, 153 |
+| Lens flare | 3 | 148, 154, 158 |
+
+Chạy `python -X utf8 qc/prelabel_acceptance.py` và `python -X utf8 qc/prepare_package.py`.

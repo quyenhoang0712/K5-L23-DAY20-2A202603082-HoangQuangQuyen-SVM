@@ -1,0 +1,29 @@
+{
+  "clips": {
+    "c02": {
+      "missing": [
+        "cvat_export/c02/c02_gold.xml",
+        "cvat_export/c02/c02_ann2.xml"
+      ]
+    },
+    "c08": {
+      "missing": [
+        "cvat_export/c08/c08_gold.xml",
+        "cvat_export/c08/c08_ann1.xml",
+        "cvat_export/c08/c08_ann2.xml"
+      ]
+    }
+  },
+  "decision": {
+    "verdict": "Hold",
+    "reason": "Mẫu đã kiểm 0/60. Cần kiểm thêm.",
+    "reviewed": 0,
+    "errors": {},
+    "major_rate": null,
+    "qcd25_missing": 10,
+    "qcd25_rejected": 0,
+    "scene_short": 0,
+    "pending_forms": 3,
+    "unresolved_cases": 74
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "v0": {
+    "c02": {
+      "missing": [
+        "cvat_export/c02/c02_ann2.xml"
+      ]
+    },
+    "c08": {
+      "missing": [
+        "cvat_export/c08/c08_ann1.xml",
+        "cvat_export/c08/c08_ann2.xml"
+      ]
+    }
+  },
+  "v1": {
+    "c02": {
+      "missing": [
+        "cvat_export/v1/c02/c02_ann1.xml",
+        "cvat_export/v1/c02/c02_ann2.xml"
+      ]
+    },
+    "c08": {
+      "missing": [
+        "cvat_export/v1/c08/c08_ann1.xml",
+        "cvat_export/v1/c08/c08_ann2.xml"
+      ]
+    }
+  }
+}

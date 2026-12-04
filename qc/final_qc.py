@@ -219,10 +219,10 @@ def audit_xml(xml, clip, frames, schema):
     return sample, findings, stats
 
 
-def stratify(rows):
+def stratify(rows, clips=CLIPS):
     rng = random.Random(SEED)
     chosen = []
-    for clip in CLIPS:
+    for clip in clips:
         groups = defaultdict(list)
         for row in rows:
             if row['clip'] == clip:
@@ -243,7 +243,7 @@ def stratify(rows):
     return chosen
 
 
-def build(root, candidate_dir=None, candidate_pattern='{clip}/{clip}_autofix.xml'):
+def build(root, candidate_dir=None, candidate_pattern='{clip}/{clip}_autofix.xml', sample_clips=CLIPS):
     v4 = root/'results/prelabel_v4'
     cand_root = root/candidate_dir if candidate_dir is not None else v4
     frames, integrity = frame_integrity(root,v4)
@@ -264,7 +264,7 @@ def build(root, candidate_dir=None, candidate_pattern='{clip}/{clip}_autofix.xml
     v4_flags = defaultdict(set)
     for r in read_csv(v4/'qc_flags.csv'):
         v4_flags[r['clip'],r['track_id'],r['frame']].add(r['reason'])
-    sample = stratify(all_rows)
+    sample = stratify(all_rows, sample_clips)
     for r in sample:
         clip,tid,f = r['clip'],r['track_id'],str(r['frame'])
         issues = local[clip,tid,f]+local[clip,tid,'']

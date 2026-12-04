@@ -1,0 +1,78 @@
+{
+  "clip": "c02",
+  "total": 138,
+  "final_tracks": 23,
+  "counts": {
+    "delete": 55,
+    "edit": 19,
+    "keep": 4,
+    "merge": 60
+  },
+  "rates": {
+    "delete": 39.86,
+    "edit": 13.77,
+    "keep": 2.9,
+    "merge": 43.48
+  },
+  "deleted_by_class": {
+    "traffic_light": 22,
+    "traffic_sign": 29,
+    "lane": 1,
+    "drivable": 3
+  },
+  "edits": [
+    {
+      "label": "road_curb",
+      "where": "Mep dai phan cach trai (rao do trang), f0-f19",
+      "note": "Pre-label khong co road_curb nao trong c02"
+    },
+    {
+      "label": "road_curb",
+      "where": "Mep via he phai, f0-f12",
+      "note": "Pre-label khong co road_curb nao trong c02"
+    },
+    {
+      "label": "lane",
+      "where": "Vach L2 f0-f5",
+      "note": "Chi co L2 tu f6"
+    }
+  ],
+  "missed": 3,
+  "error_groups": {
+    "Áo số": [
+      9,
+      64
+    ],
+    "Đèn trang trí": [
+      22,
+      23,
+      25,
+      145,
+      150,
+      153
+    ],
+    "Lens flare": [
+      148,
+      154,
+      158
+    ]
+  },
+  "open_cases": [
+    {
+      "track": 12,
+      "note": "Bang xanh chu trang phat sang (833,378) f0-f11: bien ten duong hay hop den quang cao? Giu group=other"
+    },
+    {
+      "track": 155,
+      "note": "Bang xanh chu trang tren bien cam do f17,f19: co the la bien phu (supplementary). Giu group=other"
+    },
+    {
+      "track": 80,
+      "note": "Khoi sang o xa f9-f19, doi tu do (t13 f0-f3) sang trang-cam: cung den hay vat khac?"
+    },
+    {
+      "track": 17,
+      "note": "Drivable bi khoet quanh xe may; giu hinh hoc pre-label cho den khi CR ve vung bi che duoc duyet"
+    }
+  ]
+}

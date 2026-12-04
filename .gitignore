@@ -13,3 +13,8 @@ __pycache__/
 *.log
 *.swp
 .coverage
+
+# Dữ liệu frame nộp qua Drive nhóm, không đưa lên git
+frames/
+frames_std/
+Lab_Day_20.html

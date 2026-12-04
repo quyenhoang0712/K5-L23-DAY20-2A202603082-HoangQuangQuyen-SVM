@@ -1,0 +1,119 @@
+{
+  "clip": "c02",
+  "base": "results/prelabel_v4/c2/c2_autofix.xml",
+  "notes": "Round 1 annotator pass on overlap clip c02. Geometry kept from pre-label; edits are attribute fixes, track merges (ID switch repair), relabels and deletions of false positives.",
+  "merge": [
+    { "target": 10, "sources": [28, 42, 43, 45, 59, 75, 69, 93, 99, 116], "reason": "Den tin hieu tren cot phai (P), cung mot vat, bi tach 11 ID qua f0-f13" },
+    { "target": 51, "sources": [65, 74, 86, 91, 101, 117, 131, 139], "reason": "Den ngang duoi gia long mon, ben trai (A), f7-f15" },
+    { "target": 44, "sources": [33, 73, 81, 98, 113, 126, 137], "reason": "Den ngang duoi bien chi huong giua (C), f3-f15; t33 bi gan nham traffic_sign" },
+    { "target": 39, "sources": [31, 54, 60, 87, 96, 100, 121, 128], "reason": "Den ngang duoi bien lan ben phai (R), f3-f14" },
+    { "target": 1, "sources": [88, 106], "reason": "Bien lan o to, tiep tuc f11-f12 khi ra mep trai" },
+    { "target": 7, "sources": [118], "reason": "Bien lan o to, tiep tuc f13" },
+    { "target": 4, "sources": [119, 134], "reason": "Bien lan o to + xe may, tiep tuc f13-f14" },
+    { "target": 6, "sources": [123], "reason": "Bien lan o to, tiep tuc f13-f14" },
+    { "target": 11, "sources": [47, 94, 85], "reason": "Bien cam do xe (P.131a), f0-f19; t47, t85 bi gan nham traffic_light" },
+    { "target": 24, "sources": [38, 56, 70, 78, 84, 92, 105, 122, 129, 147], "reason": "Bien cam di nguoc chieu (P.102), f1-f19, bi tach 11 ID; t56, t70 bi gan nham traffic_light" },
+    { "target": 97, "sources": [110, 125, 133, 143, 149], "reason": "Bien cam dung do (vien do nen xanh), f11-f16" },
+    { "target": 16, "sources": [29, 71], "reason": "Vach lan R1, cung mot vach, f0-f15" },
+    { "target": 50, "sources": [111], "reason": "Vach lan L2, f6-f13" }
+  ],
+  "relabel": [
+    { "track": 80, "label": "traffic_light", "attrs": { "color": "unknown", "type": "vehicle" }, "reason": "Khoi sang o xa (721,408), khong phai mat bien; nghi den tin hieu bi chay sang, khong doc duoc mau" }
+  ],
+  "attrs": {
+    "10": { "color": "yellow", "type": "vehicle" },
+    "13": { "color": "red", "type": "vehicle" },
+    "51": { "color": "yellow", "type": "vehicle" },
+    "44": { "color": "yellow", "type": "vehicle" },
+    "39": { "color": "yellow", "type": "vehicle" },
+    "1": { "group": "information" },
+    "2": { "group": "information" },
+    "3": { "group": "information" },
+    "4": { "group": "information" },
+    "5": { "group": "information" },
+    "6": { "group": "information" },
+    "7": { "group": "information" },
+    "11": { "group": "prohibitory" },
+    "24": { "group": "prohibitory" },
+    "97": { "group": "prohibitory" },
+    "15": { "position": "L1", "style": "dashed", "color": "white", "kind": "single" },
+    "16": { "position": "R1", "style": "dashed", "color": "white", "kind": "single" },
+    "50": { "position": "L2", "style": "dashed", "color": "white", "kind": "single" }
+  },
+  "delete": {
+    "traffic_light": {
+      "14": "Trung voi bien cam do t11",
+      "21": "Box rong bao ca 2 den duong, khong khop den tin hieu",
+      "32": "Box nam tren mat bien t6",
+      "36": "Box qua lon bao ca cot den va troi",
+      "40": "Trung voi bien cam di nguoc chieu t38",
+      "52": "Box rong bao nhieu cum den",
+      "55": "Vet sang nho, khong phai den tin hieu",
+      "57": "Trung voi den cot phai t59 cung frame",
+      "58": "Trung voi den R t54 cung frame",
+      "61": "Box rong bao nhieu cum den",
+      "67": "Box rong bao nhieu cum den",
+      "68": "Dom sang hong, khong phai den tin hieu",
+      "72": "Box rong 190 px bao nhieu cum den",
+      "79": "Mat sau/vo den toi, trung vung den C",
+      "95": "Mat sau/vo den toi, khong xac dinh",
+      "107": "Mat sau/vo den toi, khong xac dinh",
+      "114": "Vet mo, khong phai den tin hieu",
+      "120": "Trung voi den A t117 cung frame",
+      "124": "Mat sau/vo den toi, trung vung den R",
+      "127": "Vet mo, trung vung den R",
+      "141": "Vet mo o mep phai, khong phai den tin hieu",
+      "144": "Box dai 440 px o mep tren anh"
+    },
+    "traffic_sign": {
+      "0": "Box bao gop 2 bien t5 va t4",
+      "8": "Than xe phia truoc, khong phai bien",
+      "9": "Ao so 10 cua nguoi di xe may",
+      "20": "Vung toi, khong co bien",
+      "22": "Den trang tri hinh hoa sen",
+      "23": "Den trang tri hinh hoa sen",
+      "25": "Den trang tri hinh hoa sen",
+      "26": "Trung voi den do t13",
+      "27": "Dom sang trang, khong phai bien",
+      "34": "Mat sau bien, khong thay mat bien",
+      "41": "Vo den tin hieu toi, khong phai bien",
+      "48": "Vung mo, khong xac dinh duoc bien",
+      "49": "Rao chan do trang o dai phan cach",
+      "64": "Ao so 10 cua nguoi di xe may",
+      "66": "Vung toi, khong xac dinh duoc bien",
+      "108": "Cot/bang ron mau vang trang tri",
+      "109": "Nguoi/vat mo, khong phai bien",
+      "115": "Box rong 220 px bao ca canh",
+      "135": "Mat duoi gia long mon, khong thay mat bien",
+      "136": "Manh day bien <25 px o mep tren, khong doc duoc",
+      "138": "Manh day bien <25 px o mep tren, khong doc duoc",
+      "140": "Manh day bien <25 px o mep tren, khong doc duoc",
+      "145": "Den trang tri phat sang",
+      "148": "Loe ong kinh (lens flare) tu den duong",
+      "150": "Den trang tri phat sang",
+      "152": "Nguoi/vat mo, khong phai bien",
+      "153": "Den trang tri phat sang",
+      "154": "Loe ong kinh (lens flare) tu den duong",
+      "158": "Loe ong kinh (lens flare) tu den duong"
+    },
+    "lane": {
+      "112": "Polyline ve theo mui ten tren mat duong, khong phai vach lan"
+    },
+    "drivable": {
+      "18": "Polygon bao tay lai/guong xe ego",
+      "30": "Polygon bao tay lai xe ego",
+      "35": "Polygon bao xe may phia truoc, khong phai mat duong"
+    }
+  },
+  "missed": [
+    { "label": "road_curb", "where": "Mep dai phan cach trai (rao do trang), f0-f19", "note": "Pre-label khong co road_curb nao trong c02" },
+    { "label": "road_curb", "where": "Mep via he phai, f0-f12", "note": "Pre-label khong co road_curb nao trong c02" },
+    { "label": "lane", "where": "Vach L2 f0-f5", "note": "Chi co L2 tu f6" }
+  ],
+  "open_cases": [
+    { "track": 12, "note": "Bang xanh chu trang phat sang (833,378) f0-f11: bien ten duong hay hop den quang cao? Giu group=other" },
+    { "track": 155, "note": "Bang xanh chu trang tren bien cam do f17,f19: co the la bien phu (supplementary). Giu group=other" },
+    { "track": 80, "note": "Khoi sang o xa f9-f19, doi tu do (t13 f0-f3) sang trang-cam: cung den hay vat khac?" },
+    { "track": 17, "note": "Drivable bi khoet quanh xe may; giu hinh hoc pre-label cho den khi CR ve vung bi che duoc duyet" }
+  ]
+}

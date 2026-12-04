@@ -1,0 +1,15 @@
+# Việc cần người làm
+
+Chạy lệnh tại thư mục gốc. Viết `python -X utf8 qc/<tệp>.py` cho tên lệnh trong cột cuối. Sau mỗi thay đổi, chạy `render_package.py --date 04/12/2026` và `validate_package.py`.
+
+| Mã | Việc cần làm | Tệp cập nhật | Chạy lại trước khi xuất |
+| --- | --- | --- | --- |
+| SRC | TODO(người): xác minh giấy phép hiển thị ở 9 link ứng viên và tìm nguồn clip còn thiếu. So đoạn cắt để gán URL theo clip. Điền chủ hoặc tên kênh, ngày, nơi quay, cảnh và điều kiện. Đối chiếu cảnh đã ghi với video nguồn. Kiểm camera, độ phân giải nguồn và vùng che. Ghi CC BY hoặc giấy phép hiển thị kèm “chỉ dùng nội bộ lớp học”. Loại clip YouTube giấy phép chuẩn theo mục 3. | `source_candidates.csv`, `sources.csv`. Dùng tên cảnh trong `results/source_scene_gaps.csv`. Tách nhiều loại cảnh bằng dấu gạch đứng. | `prepare_package.py`, `gold_compare.py` |
+| R1 | TODO(người): annotator 2 gán c02 và c08 từ AutoFix gốc, giữ riêng trước khi đối chiếu. Annotator 1 gán c08 từ AutoFix gốc. Xác nhận phân vai và ghi kết quả gán thử 3 frame. | `cvat_export/c02/c02_ann2.xml`, `cvat_export/c08/c08_ann1.xml`, `cvat_export/c08/c08_ann2.xml`, `cvat_export/README.md`, `guideline_v0.md` | `iaa_video.py`, `gold_compare.py` |
+| BOX | TODO(người): chỉnh box c02 track 24 ở f7–f8 trong CVAT. Rà 3 chỗ bỏ sót và vùng drivable track 17. Ghi lại thao tác, người sửa và bằng chứng. | `cvat_export/c02/c02_ann1.xml`, `cvat_export/c02/c02_ann1_edits.json`, `edge_cases.csv` | `prepare_package.py`, `prelabel_acceptance.py`, `iaa_video.py`, `gold_compare.py` |
+| EDGE | TODO(người): sau khi đối chiếu ann2, điền A–D, annotator B, reviewer và kết luận. Xác nhận cả các ca đã sửa hình học. Ghi `RESOLVED` hoặc `CLOSED` khi chốt. | `edge_cases.csv` | `prepare_package.py`, `gold_compare.py` |
+| FORM | TODO(người): điền tên người đề xuất, xác minh ảnh đã che thông tin nhận diện, gửi 3 form qua form lớp. Ghi mã lớp cấp vào `class_form_id` và kết quả/ ngày vào `coach_note`. Cập nhật `status` thành `đã duyệt` hoặc `từ chối` theo kết quả thật. Mục 8 cần ít nhất 1 form được duyệt. | `forms/change_requests.csv`, `guideline_v1.md` | `gold_compare.py` |
+| R2 | TODO(người): xác nhận đã đổi vai. Sau khi chốt guideline, gán lại cả hai overlap theo v1 và lưu từng bản độc lập. | `cvat_export/v1/c02/c02_ann1.xml`, `cvat_export/v1/c02/c02_ann2.xml`, `cvat_export/v1/c08/c08_ann1.xml`, `cvat_export/v1/c08/c08_ann2.xml`, `cvat_export/README.md` | `iaa_video.py`, `gold_compare.py` |
+| GOLD | TODO(người): reviewer chốt team-gold sau khi đối chiếu các bản gán và xử lý ca khó. | `cvat_export/c02/c02_gold.xml`, `cvat_export/c08/c08_gold.xml` | `gold_compare.py` |
+| QC2 | TODO(người): kiểm ít nhất 60 nhãn của mẫu private, điền tiêu chí, mã lỗi và xác nhận theo README. Rà từng dòng lịch sử có PASS trên mặc định. Ghi `recheck_reviewer`, `recheck_verdict`, `recheck_note` sau khi xem frame. Kiểm c05 f5 track 19 trước. | `qc2_sheet.csv`, `results/qc2_recheck.csv` | `gold_compare.py` |
+| EXIT | TODO(người): làm 3 câu exit ticket và 3 câu retro theo mục 10. Lưu câu trả lời và kết quả thật. | `exit_ticket.md`, `retro.md` | `validate_package.py` |
