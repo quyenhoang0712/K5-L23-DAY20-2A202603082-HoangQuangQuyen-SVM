@@ -16,7 +16,7 @@ Dùng Python 3.12+, Pillow, Shapely, pypdf và nbformat. Có thể chạy Final 
 ```sh
 qc_env=$(mktemp -d)
 python3 -m venv "$qc_env/venv"
-"$qc_env/venv/bin/python" -m pip install Pillow shapely pypdf nbformat
+"$qc_env/venv/bin/python" -m pip install -r requirements.txt
 "$qc_env/venv/bin/python" -B qc/final_qc.py --out "$qc_env/run_v4"
 "$qc_env/venv/bin/python" -B qc/final_qc.py --candidate-dir results/working_labels --candidate-pattern "{clip}/{clip}_remediated.xml" --out "$qc_env/run_remediated"
 "$qc_env/venv/bin/python" -B qc/validate_package.py
