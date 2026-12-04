@@ -23,7 +23,7 @@ V4_GLOBAL = ('summary.json','actions.csv','qc_flags.csv','frame_map.csv','labels
 V4_CLIP = ('summary.json','qc_flags.csv','review_original.csv','missed_original.csv','review_tracks.csv')
 IAA_CLIP = ('settings.json','iaa_report.md','attributes.csv','matches.csv','flicker_metrics.csv',
             'flicker_review.csv','top3_disagreements.csv','id_switch_candidates.csv','pairwise_metrics.csv')
-SUPPORT = {'.gitignore','requirements.txt','README.md','final_report.md','validation_report.md','FINAL_AUDIT_REPORT.md',
+SUPPORT = {'source_candidates.csv','.gitignore','requirements.txt','README.md','final_report.md','validation_report.md','FINAL_AUDIT_REPORT.md',
            'qc/final_qc.py','qc/validate_package.py','qc/fix_polygons.py',
            'tests/test_final_qc.py','prelabel/notebooks/Day20_Auto_Prelabel_Colab.ipynb',
            'results/final_qc/findings.csv','results/final_qc/summary.json',

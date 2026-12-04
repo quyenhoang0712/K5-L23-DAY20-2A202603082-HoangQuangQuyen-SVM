@@ -14,13 +14,13 @@ Phạm vi: bản `results/working_labels/` (0 ERROR tự động, 1.409 REVIEW l
 
 | Họ và tên | MSHV | Vai trò | Công việc phụ trách |
 |---|---|---|---|
-| Hoàng Quảng Quyền | 2A202603082 | Team Leader / Technical Lead | Điều phối nhóm, Guideline, Pre-label, AutoFix, Calibration, Final QC và quản lý repository. |
-| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | Triển khai công cụ IAA, phân tích kết quả thực nghiệm và viết báo cáo. |
-| Hoàng Kim Chi | 2A202603172 | Data Preparation | Tìm kiếm video nguồn, cắt clip và chuẩn bị dữ liệu hình ảnh. |
-| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập dữ liệu, trích xuất frame và chuẩn hóa dataset. |
+| Hoàng Quảng Quyền | 2A202603082 | Technical Lead | Phụ trách kỹ thuật, guideline, pre-label, hiệu chỉnh nhãn, calibration, QC và tổng hợp repository. |
+| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | Triển khai công cụ đối chiếu nhãn, phân tích các chỉ số, tổng hợp kết quả và trình bày báo cáo thực nghiệm. |
+| Hoàng Kim Chi | 2A202603172 | Data Preparation | Tìm kiếm và lựa chọn nguồn video giao thông, cắt clip, trích xuất ảnh và chuẩn bị dữ liệu đầu vào. |
+| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập và lựa chọn video giao thông, cắt clip, trích xuất ảnh và chuẩn bị dữ liệu đầu vào. |
 
 
-**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` mang cùng hình học lỗi tại `c8` track `14` f17) tự giao. Ở bước hiệu chỉnh hình học, cả 7 bản ghi tự giao đã được kiểm chứng trên ảnh gốc/frame liền kề và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
+**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` mang cùng hình học lỗi tại `c8` track `14` f17) tự giao. Ở bước hiệu chỉnh hình học, cả 7 bản ghi tự giao đã được kiểm chứng trên ảnh gốc/frame liền kề và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, QC2 ghi nhận 80/80 PASS theo xác nhận của nhóm; chưa xác định phần mẫu private, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
 
 ## Kết quả theo clip
 
@@ -53,11 +53,11 @@ Kết quả đối chiếu đã chạy lại cho từng cặp XML V4 gốc. Cả
 | Hình học theo thời gian | 535 `SHAPE_JUMP` (>10 px) | **544** `SHAPE_JUMP` (>10 px) | Sửa 5 polygon đa frame mở khóa đo Hausdorff thêm 9 chuyển tiếp hợp lệ. |
 | Flicker | 0 thay đổi / 2.577 cặp thuộc tính | 0 thay đổi / 2.577 cặp thuộc tính | Trên 1.639 cặp frame visible liền kề; `color=unknown` ở toàn bộ đèn có thể che thay đổi thật. |
 
-Trên V4 gốc có **1.400 REVIEW** (716 + 149 + 535) và **7 ERROR**. Trên bản sao làm việc `results/working_labels/` có **1.409 REVIEW** (716 + 149 + 544) và **0 ERROR** (mã thoát `final_qc.py` chuyển từ `1` sang `0`). Ở `c8` f16 track `14` (có mặt trong `qc2_sheet.csv`), bản gốc mang cờ `INVALID_GEOMETRY`, bản làm việc đã gỡ nút thắt cổ chai ở f16 và đồng bộ mốc `outside=1` ở f17, chờ reviewer xác nhận khi kiểm ảnh. [Danh sách V4 gốc](results/final_qc/findings.csv) · [Danh sách sau sửa](results/final_qc_remediated/findings.csv)
+Trên V4 gốc có **1.400 REVIEW** (716 + 149 + 535) và **7 ERROR**. Trên bản sao làm việc `results/working_labels/` có **1.409 REVIEW** (716 + 149 + 544) và **0 ERROR** (mã thoát `final_qc.py` chuyển từ `1` sang `0`). Ở `c8` f16 track `14` (có mặt trong `qc2_sheet.csv`), bản gốc mang cờ `INVALID_GEOMETRY`, bản làm việc đã gỡ nút thắt cổ chai ở f16 và đồng bộ mốc `outside=1` ở f17, phiếu QC2 hiện ghi nhận PASS trên bản làm việc theo xác nhận của nhóm. [Danh sách V4 gốc](results/final_qc/findings.csv) · [Danh sách sau sửa](results/final_qc_remediated/findings.csv)
 
 ## Mẫu QC2 và Calibration
 
-80 dòng tương ứng 71 track trên 75 cặp clip–frame, phủ 46 tổ hợp clip–lớp có nhãn. Công cụ chia theo clip rồi luân phiên các lớp hiện diện, xáo trộn với seed 20 và rút không hoàn lại. Mỗi clip có 8 dòng: 13 `lane`, 13 `road_curb`, 21 `drivable`, 17 `traffic_light` và 16 `traffic_sign`. V4 chưa phân overlap/private nên chưa thể ký xác nhận dòng nào là private. Khi nhóm xác định đúng hai overlap, tám clip riêng còn lại có 64 dòng sẵn để kiểm. QC2: **PASS theo xác nhận tổng hợp của nhóm** sau khi kiểm 80 mẫu trên bản làm việc: không có lỗi nặng, tỷ lệ lỗi major không vượt 5%. Chưa có số đếm lỗi chính xác hoặc kết quả chi tiết đầy đủ theo từng nhãn trong phiếu CSV; không suy ra 80/80 PASS. [Phiếu QC2](qc2_sheet.csv)
+80 dòng tương ứng 71 track trên 75 cặp clip–frame, phủ 46 tổ hợp clip–lớp có nhãn. Công cụ chia theo clip rồi luân phiên các lớp hiện diện, xáo trộn với seed 20 và rút không hoàn lại. Mỗi clip có 8 dòng: 13 `lane`, 13 `road_curb`, 21 `drivable`, 17 `traffic_light` và 16 `traffic_sign`. V4 chưa phân overlap/private nên chưa thể xác định dòng nào thuộc private. Khi nhóm xác định đúng hai overlap, tám clip riêng còn lại có 64 dòng sẵn để kiểm. QC2: **PASS theo xác nhận của nhóm** trên bản làm việc. Phiếu QC2 ghi 80/80 PASS, 0 FAIL, 0 lỗi nặng, 0 lỗi major (0%) và 0 lỗi minor; chưa xác định phần mẫu private do chưa chốt phân bổ clip. [Phiếu QC2](qc2_sheet.csv)
 
 Tám ca Calibration (`EC-01`–`EC-08`) có liên kết đến ảnh, frame, track và cờ gốc. Sáu ca bổ sung (`EC-09`–`EC-14`) dẫn đến từng polygon visible tự giao và hiện mang trạng thái `FIXED_ON_WORKING_COPY` kèm log trước/sau (`IoU vs make_valid` từ `0,8623` đến `1,0000`). Ba đề xuất (`CR-DAY20-01`–`03`) làm rõ quy tắc nối ID, vùng `drivable` và phân biệt `lane`/`road_curb` vẫn ở mã tạm chờ coach duyệt. PDF v1 trình bày quy tắc để xét duyệt; PDF v0 tóm lược hồi cứu từ tài liệu v0 tham chiếu. [Edge cases](edge_cases.csv) · [Nhật ký thay đổi](changelog.md)
 
@@ -65,7 +65,7 @@ Tám ca Calibration (`EC-01`–`EC-08`) có liên kết đến ảnh, frame, tra
 
 1. Data lead hoàn thiện nguồn/quyền sử dụng từng clip trong `sources.csv` (`QCD-25`), chuẩn hóa tên ảnh theo mẫu (`QCD-27`), xác nhận 2 overlap và 8 private, và kiểm `QCD-26` cho mọi ảnh đưa ra ngoài thư mục nhóm.
 2. Annotator và reviewer tiếp nhận bản sao đã sửa hình học (`results/working_labels/`), xuất đủ `cvat_export/` độc lập theo người/vòng, đánh giá 10 track pilot, kiểm cờ ID/occlusion/thuộc tính, và chốt `team-gold` cho 2 overlap.
-3. Guideline owner ghi mã form thật và quyết định `Approve` của coach cho `CR-DAY20-01..03`. Reviewer kiểm tối thiểu 60 nhãn clip riêng trên `qc2_sheet.csv`, ghi mã/mức lỗi và áp lại quy tắc Release/Hold/Rework của đề. [Trạng thái từng sản phẩm](validation_report.md)
+3. Guideline owner ghi mã form thật và quyết định `Approve` của coach cho `CR-DAY20-01..03`. Reviewer xác định tối thiểu 60 nhãn thuộc clip riêng trong 80 mẫu đã ghi nhận PASS trên `qc2_sheet.csv` và áp lại quy tắc Release/Hold/Rework của đề. [Trạng thái từng sản phẩm](validation_report.md)
 
 ## Nguồn dữ liệu
 
