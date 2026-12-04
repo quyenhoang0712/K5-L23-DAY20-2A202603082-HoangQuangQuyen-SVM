@@ -1,0 +1,6 @@
+﻿pair,label,n_a,n_b,matched,precision,recall,f1,matched_polyline_mean_px,id_switch_candidates,kappa_occluded,n_occluded,missing_occluded,agreement_occluded,kappa_style,n_style,missing_style,agreement_style,kappa_color,n_color,missing_color,agreement_color,kappa_group,n_group,missing_group,agreement_group
+c4_original vs c4_autofix,drivable,21,21,21,1.0,1.0,1.0,,0,,21,0,1.0,,,,,,,,,,,,
+c4_original vs c4_autofix,lane,15,15,15,1.0,1.0,1.0,0.0,0,,15,0,1.0,,15.0,0.0,1.0,,15.0,0.0,1.0,,,,
+c4_original vs c4_autofix,road_curb,22,22,22,1.0,1.0,1.0,0.0,0,,22,0,1.0,,,,,,,,,,,,
+c4_original vs c4_autofix,traffic_light,136,136,136,1.0,1.0,1.0,,6,,136,0,1.0,,,,,,136.0,0.0,1.0,,,,
+c4_original vs c4_autofix,traffic_sign,60,60,60,1.0,1.0,1.0,,6,,60,0,1.0,,,,,,,,,,60.0,0.0,1.0

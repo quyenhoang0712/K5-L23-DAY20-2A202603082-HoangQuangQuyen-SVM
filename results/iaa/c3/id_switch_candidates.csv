@@ -1,0 +1,12 @@
+﻿pair,frame,label,stable_annotator,stable_id,changed_annotator,previous_id,new_id
+c3_original vs c3_autofix,5,traffic_sign,c3_autofix,2,c3_original,2,8
+c3_original vs c3_autofix,8,traffic_sign,c3_autofix,0,c3_original,0,15
+c3_original vs c3_autofix,11,traffic_sign,c3_autofix,26,c3_original,26,28
+c3_original vs c3_autofix,11,traffic_sign,c3_autofix,27,c3_original,27,29
+c3_original vs c3_autofix,12,traffic_sign,c3_autofix,26,c3_original,28,30
+c3_original vs c3_autofix,12,traffic_sign,c3_autofix,27,c3_original,29,31
+c3_original vs c3_autofix,13,traffic_sign,c3_autofix,26,c3_original,30,32
+c3_original vs c3_autofix,13,traffic_sign,c3_autofix,27,c3_original,31,33
+c3_original vs c3_autofix,17,traffic_sign,c3_autofix,43,c3_original,43,46
+c3_original vs c3_autofix,18,traffic_sign,c3_autofix,43,c3_original,46,47
+c3_original vs c3_autofix,19,traffic_sign,c3_autofix,43,c3_original,47,50

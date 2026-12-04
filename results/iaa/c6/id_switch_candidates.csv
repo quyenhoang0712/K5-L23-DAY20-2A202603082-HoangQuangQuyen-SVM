@@ -1,0 +1,19 @@
+﻿pair,frame,label,stable_annotator,stable_id,changed_annotator,previous_id,new_id
+c6_original vs c6_autofix,5,traffic_light,c6_autofix,13,c6_original,13,23
+c6_original vs c6_autofix,6,traffic_light,c6_autofix,13,c6_original,23,32
+c6_original vs c6_autofix,8,traffic_light,c6_autofix,34,c6_original,34,39
+c6_original vs c6_autofix,8,traffic_light,c6_autofix,33,c6_original,33,41
+c6_original vs c6_autofix,9,traffic_light,c6_autofix,33,c6_original,41,51
+c6_original vs c6_autofix,9,traffic_light,c6_autofix,47,c6_original,47,60
+c6_original vs c6_autofix,10,traffic_light,c6_autofix,33,c6_original,51,65
+c6_original vs c6_autofix,10,traffic_light,c6_autofix,52,c6_original,52,67
+c6_original vs c6_autofix,10,traffic_light,c6_autofix,47,c6_original,60,71
+c6_original vs c6_autofix,11,traffic_light,c6_autofix,33,c6_original,65,80
+c6_original vs c6_autofix,12,traffic_light,c6_autofix,79,c6_original,79,87
+c6_original vs c6_autofix,12,traffic_light,c6_autofix,81,c6_original,81,88
+c6_original vs c6_autofix,13,traffic_light,c6_autofix,78,c6_original,78,93
+c6_original vs c6_autofix,14,traffic_light,c6_autofix,78,c6_original,93,105
+c6_original vs c6_autofix,14,traffic_light,c6_autofix,98,c6_original,98,110
+c6_original vs c6_autofix,9,traffic_sign,c6_autofix,46,c6_original,46,53
+c6_original vs c6_autofix,12,traffic_sign,c6_autofix,76,c6_original,76,84
+c6_original vs c6_autofix,19,traffic_sign,c6_autofix,139,c6_original,139,165

@@ -1,0 +1,20 @@
+{
+  "clip": "c7",
+  "frames": 20,
+  "tracks_before": 238,
+  "tracks_after": 204,
+  "singletons_before": 213,
+  "singletons_after": 158,
+  "visible_before": 371,
+  "visible_after": 371,
+  "duplicates": 0,
+  "stitched": 34,
+  "qc_flags": 432,
+  "class_tracks": {
+    "traffic_sign": 61,
+    "traffic_light": 107,
+    "lane": 11,
+    "drivable": 14,
+    "road_curb": 11
+  }
+}

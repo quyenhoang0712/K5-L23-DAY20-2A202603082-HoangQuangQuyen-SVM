@@ -1,0 +1,38 @@
+{
+  "n": 20,
+  "frames": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "labels": [
+    "drivable",
+    "lane",
+    "road_curb",
+    "traffic_light",
+    "traffic_sign"
+  ],
+  "iou_thr": 0.5,
+  "dev_thr": 5.0,
+  "annotators": [
+    "c9_original",
+    "c9_autofix"
+  ]
+}

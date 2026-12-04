@@ -1,0 +1,5 @@
+﻿pair,frame,label,stable_annotator,stable_id,changed_annotator,previous_id,new_id
+c10_original vs c10_autofix,9,traffic_sign,c10_autofix,39,c10_original,39,42
+c10_original vs c10_autofix,15,traffic_sign,c10_autofix,63,c10_original,63,67
+c10_original vs c10_autofix,16,traffic_sign,c10_autofix,63,c10_original,67,72
+c10_original vs c10_autofix,16,traffic_sign,c10_autofix,68,c10_original,68,75

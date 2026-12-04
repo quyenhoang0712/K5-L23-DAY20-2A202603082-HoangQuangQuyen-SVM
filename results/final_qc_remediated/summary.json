@@ -1,0 +1,182 @@
+{
+  "candidate": "results/working_labels/{clip}/{clip}_remediated.xml",
+  "seed": 20,
+  "frames": {
+    "c1": {
+      "frames": 20,
+      "first": 46,
+      "last": 65,
+      "width": 1280,
+      "height": 720
+    },
+    "c2": {
+      "frames": 20,
+      "first": 869,
+      "last": 888,
+      "width": 1280,
+      "height": 720
+    },
+    "c3": {
+      "frames": 20,
+      "first": 1413,
+      "last": 1432,
+      "width": 1280,
+      "height": 720
+    },
+    "c4": {
+      "frames": 20,
+      "first": 539,
+      "last": 558,
+      "width": 1280,
+      "height": 720
+    },
+    "c5": {
+      "frames": 20,
+      "first": 51,
+      "last": 70,
+      "width": 1280,
+      "height": 720
+    },
+    "c6": {
+      "frames": 20,
+      "first": 1,
+      "last": 20,
+      "width": 1280,
+      "height": 720
+    },
+    "c7": {
+      "frames": 20,
+      "first": 2571,
+      "last": 2590,
+      "width": 1280,
+      "height": 720
+    },
+    "c8": {
+      "frames": 20,
+      "first": 320,
+      "last": 339,
+      "width": 1280,
+      "height": 720
+    },
+    "c9": {
+      "frames": 20,
+      "first": 129,
+      "last": 148,
+      "width": 1280,
+      "height": 720
+    },
+    "c10": {
+      "frames": 20,
+      "first": 528,
+      "last": 547,
+      "width": 1280,
+      "height": 674
+    }
+  },
+  "per_clip": {
+    "c1": {
+      "tracks": 49,
+      "visible": 135,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 84,
+      "adjacent_attribute_pairs": 231,
+      "singletons": 34
+    },
+    "c2": {
+      "tracks": 138,
+      "visible": 380,
+      "occluded_visible": 0,
+      "singletons": 97,
+      "adjacent_visible_pairs": 215,
+      "adjacent_attribute_pairs": 304
+    },
+    "c3": {
+      "tracks": 45,
+      "visible": 192,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 141,
+      "adjacent_attribute_pairs": 171,
+      "singletons": 22
+    },
+    "c4": {
+      "tracks": 103,
+      "visible": 254,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 143,
+      "adjacent_attribute_pairs": 230,
+      "singletons": 64
+    },
+    "c5": {
+      "tracks": 199,
+      "visible": 650,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 404,
+      "adjacent_attribute_pairs": 531,
+      "singletons": 114
+    },
+    "c6": {
+      "tracks": 154,
+      "visible": 275,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 111,
+      "adjacent_attribute_pairs": 226,
+      "singletons": 113
+    },
+    "c7": {
+      "tracks": 204,
+      "visible": 371,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 153,
+      "adjacent_attribute_pairs": 214,
+      "singletons": 158
+    },
+    "c8": {
+      "tracks": 20,
+      "visible": 119,
+      "occluded_visible": 0,
+      "adjacent_visible_pairs": 92,
+      "adjacent_attribute_pairs": 175,
+      "singletons": 8
+    },
+    "c9": {
+      "tracks": 90,
+      "visible": 173,
+      "occluded_visible": 0,
+      "singletons": 67,
+      "adjacent_visible_pairs": 72,
+      "adjacent_attribute_pairs": 88
+    },
+    "c10": {
+      "tracks": 82,
+      "visible": 323,
+      "occluded_visible": 0,
+      "singletons": 39,
+      "adjacent_visible_pairs": 224,
+      "adjacent_attribute_pairs": 407
+    }
+  },
+  "counts": {
+    "adjacent_attribute_pairs": 2577,
+    "adjacent_visible_pairs": 1639,
+    "occluded_visible": 0,
+    "singletons": 716,
+    "tracks": 1084,
+    "visible": 2872
+  },
+  "findings": {
+    "REAPPEARANCE": 149,
+    "SINGLE_FRAME": 716,
+    "SHAPE_JUMP": 544
+  },
+  "levels": {
+    "REVIEW": 1409
+  },
+  "sample_size": 80,
+  "sample_by_class": {
+    "traffic_light": 17,
+    "drivable": 21,
+    "traffic_sign": 16,
+    "lane": 13,
+    "road_curb": 13
+  }
+}
