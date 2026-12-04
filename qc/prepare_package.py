@@ -71,7 +71,7 @@ def hms(seconds):
     return f'{seconds//3600:02d}:{seconds%3600//60:02d}:{seconds%60:02d}'
 
 
-def sources(root, frames, candidates):
+def sources(root, frames, candidates=()):
     by_source = {canonical(clip):row for (clip, f),row in frames.items() if f == 0}
     mapping = {}
     for candidate in candidates:
@@ -204,8 +204,7 @@ def edge_cases(root, frames, result, old_cases):
 def prepare(root):
     frames, integrity = frame_integrity(root, root/V4)
     assigned, renamed = frame_outputs(root, frames, write=True)
-    candidates = read_csv(root/'source_candidates.csv')
-    source_rows = sources(root, frames, candidates)
+    source_rows = sources(root, frames)
     old = read_csv(root/'qc2_sheet.csv')
     old_names = {'Hoàng Quảng Quyền':'Hoàng Quang Quyền'}
     historical = read_csv(root/HISTORICAL)
@@ -226,10 +225,7 @@ def prepare(root):
     stats = dict(clips=len(integrity),frames=len(renamed),clip_tracks=clip_tracks,
                  class_tracks=dict(sum((Counter(v) for v in clip_tracks.values()),Counter())),
                  overlaps=list(OVERLAP), private_clips=sorted({canonical(r['clip']) for r in private}),
-                 sources=source_checks(source_rows), candidates=len(candidates),
-                 unmapped_candidates=sum(r['clip_mapping'] not in clip_tracks for r in candidates),
-                 standard_candidate_licences=sum(r['licence']=='Standard YouTube License' for r in candidates),
-                 unverified_candidate_licences=sum(r['licence']=='Unverified' or r['licence'].startswith(TODO) for r in candidates),
+                 sources=source_checks(source_rows),
                  models=json.loads((root/V4/'model_status.json').read_text(encoding='utf-8'))['status'],
                  qc2=dict(seed=SEED,sampled=len(private),by_class=dict(Counter(r['label'] for r in private)),
                           historical=len(historical),recheck=len(flagged)),

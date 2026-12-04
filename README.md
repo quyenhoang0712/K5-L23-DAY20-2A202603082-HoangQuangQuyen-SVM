@@ -1,4 +1,4 @@
-﻿# Lab Day 20 Road/SVM · Bộ Tứ Siêu Đẳng
+# Lab Day 20 Road/SVM · Bộ Tứ Siêu Đẳng
 
 | Thành viên | MSHV | Phần việc đã ghi trong hồ sơ |
 | --- | --- | --- |
@@ -12,6 +12,10 @@
 - [Guideline v0](guideline_v0.md) ([PDF](guideline_v0.pdf)) và [guideline v1 dự thảo](guideline_v1.md) ([PDF](guideline_v1.pdf)).
 - [Nguồn](sources.csv), [bảng thiếu cảnh](results/source_scene_gaps.csv), [map phân nhóm](frame_map_assigned.csv) và [map tên ảnh](rename_map.csv).
 - [QC2 private](qc2_sheet.csv) và [dòng lịch sử cần xem lại](results/qc2_recheck.csv).
+
+## Contributor
+
+- **Cheese1501** đã đóng góp gói Lab Day 20, nhãn overlap c02, form và báo cáo QC trong commit `632dd76`.
 
 ## Tái lập ở thư mục gốc
 
@@ -28,6 +32,8 @@ python -X utf8 qc/validate_package.py
 ```
 
 Validator trả 0 khi kiểm tra kỹ thuật đạt và liệt kê việc cần người xử lý. Lỗi cấu trúc hoặc kết quả sinh bị cũ trả 1. Tệp ảnh chỉ dùng nội bộ lớp học. Slide dùng chữ và bảng.
+
+- [Exit ticket](exit_ticket.md) và [retro](retro.md) của Hoàng Kim Chi.
 
 ## Điền QC2
 

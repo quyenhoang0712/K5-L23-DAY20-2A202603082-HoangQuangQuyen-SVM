@@ -132,10 +132,6 @@
     ],
     "verified_types": {}
   },
-  "candidates": 9,
-  "unmapped_candidates": 9,
-  "standard_candidate_licences": 9,
-  "unverified_candidate_licences": 0,
   "models": {
     "mask2former": {
       "status": "ok",

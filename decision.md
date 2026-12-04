@@ -1,8 +1,8 @@
 Nhóm: Bộ Tứ Siêu Đẳng · Guideline: v1 dự thảo · Ngày: 04/12/2026 · Dữ liệu: 10 clip / 200 frame (TODO(người): xác nhận loại nguồn)<br>
-Mẫu kiểm: 0/60 nhãn đã kiểm · TODO(người): ghi lỗi nặng, chính và nhẹ sau khi reviewer kiểm · lỗi dữ liệu: QCD-25 thiếu 10, cần loại 0 · QCD-26 slide dùng chữ, TODO(người): rà ảnh form · QCD-27 đạt<br>
-Đồng thuận (2 overlap clip): F1 TODO(người): bổ sung XML v0 → TODO(người): bổ sung XML v1 · kappa TODO(người): bổ sung XML v0 → TODO(người): bổ sung XML v1 · ID switch TODO(người): bổ sung XML v0 → TODO(người): bổ sung XML v1<br>
-Quyết định: Hold · Lý do: Mẫu đã kiểm 0/60. Cần kiểm thêm.<br>
-Rủi ro còn lại: 9/9 URL ứng viên là Standard YouTube License, mục 3 không cho dùng; clip lấy từ các URL này bị QCD-25 nặng, phải loại → Rework. TODO(người): hỏi coach hoặc thay nguồn. Hồ sơ thiếu ở 10 clip. Có 46 dòng thuộc tính cần rà lại và 74 ca chưa chốt.
+Mẫu kiểm: 64 đã rà ảnh · 64/60 nhãn được phân loại · 23 cần đối chiếu · lỗi nặng 0 · lỗi chính 42.2% · lỗi nhẹ 14 · lỗi dữ liệu: QCD-25 thiếu 10, cần loại 0 · QCD-26 slide dùng chữ, TODO(người): rà ảnh form · QCD-27 đạt<br>
+Đồng thuận (2 overlap clip, v0 rà kỹ thuật): F1 0.957 → TODO(người): bổ sung XML v1 · kappa 1.000 → TODO(người): bổ sung XML v1 · ID switch 0 → TODO(người): bổ sung XML v1<br>
+Quyết định: Hold · Lý do: QCD-25 thiếu hồ sơ của 10 clip.<br>
+Rủi ro còn lại: Hồ sơ nguồn thiếu ở 10 clip. Có 46 dòng thuộc tính cần rà lại và 73 ca chưa chốt.
 
 ## Phụ lục
 

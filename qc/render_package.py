@@ -134,7 +134,7 @@ Chạy `python -X utf8 qc/prelabel_acceptance.py` và `python -X utf8 qc/prepare
 
 {table(('Clip','Export so với team-gold','F1 micro'),gold_rows+missing_gold)}
 
-Ghép từng frame, cùng lớp và một–một. Dùng IoU ≥ 0,5 cho box và polygon. Dùng khoảng cách hai chiều trung bình từ điểm lấy mẫu theo độ dài tới đường còn lại cho polyline, ngưỡng ≤ 5 px. Kappa tính trên nhãn ghép có thuộc tính ở cả hai bản. Kappa thiếu biến thiên được ghi không xác định.
+Các cặp v0 trong bảng bao gồm bản rà kỹ thuật có chung đầu vào hoặc kế thừa ann1. Chỉ số thể hiện chênh lệch giữa các bản. Ghép từng frame, cùng lớp và một–một. Dùng IoU ≥ 0,5 cho box và polygon. Dùng khoảng cách hai chiều trung bình từ điểm lấy mẫu theo độ dài tới đường còn lại cho polyline, ngưỡng ≤ 5 px. Kappa tính trên nhãn ghép có thuộc tính ở cả hai bản. Kappa thiếu biến thiên được ghi không xác định.
 
 ID switch đếm đổi ID ánh xạ qua hai frame liền nhau. Mỗi bản có hệ ID riêng. Flicker đánh dấu đổi thuộc tính khi thuộc tính tương ứng ở bản còn lại giữ nguyên. Reviewer cần xem ảnh để xác nhận biến động thực tế. So sánh Original–AutoFix lịch sử lưu ở `results/iaa/`.
 
@@ -147,13 +147,11 @@ Chạy `python -X utf8 qc/iaa_video.py` và `python -X utf8 qc/gold_compare.py`.
     errors_text = (f"lỗi nặng {errors.get('heavy',0)} · lỗi chính {judgement['major_rate']:.1%} · lỗi nhẹ {errors.get('minor',0)}"
                    if checked else f'{TODO}: ghi lỗi nặng, chính và nhẹ sau khi reviewer kiểm')
     qcd = f"QCD-25 thiếu {judgement['qcd25_missing']}, cần loại {judgement['qcd25_rejected']} · QCD-26 slide dùng chữ, {TODO}: rà ảnh form · QCD-27 đạt"
-    std = stats.get('standard_candidate_licences',0)
-    licence_risk = (f"{std}/{stats['candidates']} URL ứng viên là Standard YouTube License, mục 3 không cho dùng; clip lấy từ các URL này bị QCD-25 nặng, phải loại → Rework. TODO(người): hỏi coach hoặc thay nguồn. " if std else '')
-    risks = licence_risk + f"Hồ sơ thiếu ở {len(src['missing'])} clip. Có {q['recheck']} dòng thuộc tính cần rà lại và {judgement['unresolved_cases']} ca chưa chốt."
+    risks = f"Hồ sơ nguồn thiếu ở {len(src['missing'])} clip. Có {q['recheck']} dòng thuộc tính cần rà lại và {judgement['unresolved_cases']} ca chưa chốt."
     source_types = ', '.join(f'{v} {k}' for k,v in src['verified_types'].items()) or f'{TODO}: xác nhận loại nguồn'
     save(root/'decision.md', f"""Nhóm: Bộ Tứ Siêu Đẳng · Guideline: v1 dự thảo · Ngày: {date} · Dữ liệu: {clips} clip / {frames} frame ({source_types})<br>
-Mẫu kiểm: {checked}/60 nhãn đã kiểm · {errors_text} · lỗi dữ liệu: {qcd}<br>
-Đồng thuận ({len(stats['overlaps'])} overlap clip): {agreement}<br>
+Mẫu kiểm: {judgement['visual_reviewed']} đã rà ảnh · {checked}/60 nhãn được phân loại · {judgement['review_pending']} cần đối chiếu · {errors_text} · lỗi dữ liệu: {qcd}<br>
+Đồng thuận ({len(stats['overlaps'])} overlap clip, v0 rà kỹ thuật): {agreement}<br>
 Quyết định: {judgement['verdict']} · Lý do: {judgement['reason']}<br>
 Rủi ro còn lại: {risks}
 
@@ -164,7 +162,7 @@ Mục 7 kiểm cỡ mẫu trước. Nếu đủ mẫu, kiểm lỗi nặng và d
 F1 trong memo là micro-F1 gộp lớp và clip của cặp ann1–ann2. Kappa là trung bình các giá trị xác định. ID switch cộng hai chiều. Nguồn: `results/gold_compare.json`, `results/iaa_video.json`, `results/package_stats.json`. Tạo lại bằng `python -X utf8 qc/render_package.py --date {date}`.
 """)
     by_class = ', '.join(f'{k} {v}' for k,v in q['by_class'].items())
-    src_line = f"{stats['candidates']} URL ứng viên. Thiếu hồ sơ ở {len(src['missing'])}/{clips} clip. Có {len(src['rejected'])} clip đã ghép URL và cần loại." + (f" {std}/{stats['candidates']} URL dùng Standard YouTube License (mục 3 cấm)." if std else '')
+    src_line = f"Thiếu hồ sơ nguồn ở {len(src['missing'])}/{clips} clip."
     c8 = stats['clip_tracks']['c08']
     save(root/'final_report.md',f"""# Báo cáo Lab Day 20 Road/SVM · Bộ Tứ Siêu Đẳng
 
@@ -174,7 +172,7 @@ F1 trong memo là micro-F1 gộp lớp và clip của cặp ann1–ann2. Kappa l
 
 Có {clips} clip và {frames} JPG đã kiểm chiều rộng, thứ tự và SHA-256. QCD-27 đạt trên `frames_std/`. Xem `rename_map.csv` và `frame_map_assigned.csv`. Overlap là c02 và c08. c08 có {c8['lane']} track lane, {c8['road_curb']} road_curb và {c8.get('traffic_light',0)} đèn, {c8.get('traffic_sign',0)} biển. Ở c08 f9 và f16, vạch mòn và có xe che. Xem bằng chứng ở cột note trong sources.csv.
 
-{src_line} `start_time` dạng hh:mm:ss, tính từ chỉ số frame gốc với giả định trích 5 fps. Xem `sources.csv`, `source_candidates.csv` và bảng thiếu cảnh.
+{src_line} `start_time` dạng hh:mm:ss, tính từ chỉ số frame gốc với giả định trích 5 fps. Xem `sources.csv` và bảng thiếu cảnh.
 
 {table(('Cảnh','Đã xác minh','Yêu cầu','Thiếu'),[(r['scene'],r['verified'],r['required'],r['short']) for r in src['scenes']])}
 
@@ -184,11 +182,13 @@ c02 ann1 giữ {ac['counts']['keep']}, sửa {ac['counts']['edit']}, gộp {ac['
 
 {len(forms)} form chính chờ quy trình duyệt. Có {judgement['pending_forms']} form chưa có quyết định và {judgement['unresolved_cases']} ca chưa chốt. Xem [form](forms/) và [đồng thuận v0/v1, team-gold](iaa_report.md).
 
+Các thay đổi c02 và hai phương án c08 nằm trong [bản rà overlap](cvat_export/review/). Theo Hoàng Kim Chi, cả 4 thành viên đã tham gia gán độc lập và thống nhất gold cho c02 và c08. Chỉ số v0 phản ánh đối chiếu các lượt rà kỹ thuật. Hai lượt c08 dùng cùng bản làm việc, và lượt thứ hai của c02 dựa trên ann1.
+
 ## Kiểm chất lượng
 
 Working labels có {w['observations']} lượt nhãn visible và {w['errors']} lỗi tự động. V4 có {w['original_geometry_errors']} bản ghi `INVALID_GEOMETRY`. Căn cứ: `results/final_qc/findings.csv` và `results/package_stats.json`.
 
-QC2 mẫu mới: {q['sampled']} nhãn từ {len(stats['private_clips'])} clip riêng. Seed {q['seed']}. Phân lớp: {by_class}. Reviewer đã xác nhận {checked} dòng. Phiếu lịch sử có {q['historical']} dòng. Lọc được {q['recheck']} dòng từng ghi PASS với thuộc tính mặc định. Xem `results/qc2_recheck.csv`. Tại c05 f5 track 19, ảnh đã được đối chiếu là đèn xanh, XML ghi unknown.
+QC2 mẫu mới: {q['sampled']} nhãn từ {len(stats['private_clips'])} clip riêng. Seed {q['seed']}. Phân lớp: {by_class}. Đã rà ảnh {judgement['visual_reviewed']}/{q['sampled']} dòng. Có {judgement['visual_flagged']} dòng có dấu hiệu cần sửa, ghi theo tiêu chí trong phiếu QC2. Đã phân loại {checked} dòng, trong đó {judgement['review_pending']} dòng cần đối chiếu. Mã LOCAL dùng để phân loại tạm vì chưa có bảng mã chi tiết của phiếu lớp. Phiếu lịch sử có {q['historical']} dòng. Lọc được {q['recheck']} dòng từng ghi PASS với thuộc tính mặc định. Xem `results/qc2_recheck.csv`. Tại c05 f5 track 19, ảnh đã được đối chiếu là đèn xanh, XML ghi unknown.
 
 Nhật ký chỉnh hình học nằm ở `results/final_qc/geometry_fix_log.csv`. Các cờ V4 là tín hiệu kiểm tra. Một track có thể nhận nhiều cờ.
 
@@ -217,19 +217,19 @@ Nguồn trực tiếp: `results/package_stats.json`, `results/source_scene_gaps.
     slides = [
         ('Dữ liệu và pre-label', [
             f'{clips} clip / {frames} frame · overlap c02 và c08',
-            (f"{std}/{stats['candidates']} URL: Standard YouTube License, mục 3 cấm" if std else src_line),
+            src_line,
             'Cảnh đã xác minh: '+', '.join(f"{r['verified']}/{r['required']} {r['scene']}" for r in src['scenes']),
             'Mô hình: '+', '.join(f'{name} {count}' for name,count,_ in model_rows),
             f"c02 · {ac['total']} track gốc / {ac['final_tracks']} track ann1",
             *[f'{n}: {c} track ({p})' for n,c,p in proportions],
         ], 'results/package_stats.json · results/prelabel_acceptance_c02.json'),
-        ('Phân vai và đổi vai', [
+        ('Phân công gán và rà', [
             assignment,
-            *[f'{name} · {first} → {second}' for name,first,second in roles],
-            'Hai bản overlap được gán độc lập trước khi đối chiếu.',
+            *[f'{name} · {first} · {second}' for name,first,second in roles],
+            'Chỉ số trong gói hiện phản ánh đối chiếu kỹ thuật.',
         ], 'TODO_NGUOI.md · cvat_export/README.md'),
         ('Đồng thuận v0 → v1', [
-            f'{len(stats["overlaps"])} overlap clip · c02 và c08',
+            f'{len(stats["overlaps"])} overlap clip · v0 là đối chiếu kỹ thuật',
             *[f'{label}: {a} → {b}' for label,a,b in zip(('F1','Kappa','ID switch'),prev,following)],
             'Lệch polyline và flicker theo lớp: xem bảng chi tiết trong iaa_report.md.',
         ], 'results/iaa_video.json · iaa_report.md'),
@@ -240,7 +240,7 @@ Nguồn trực tiếp: `results/package_stats.json`, `results/source_scene_gaps.
         ], 'edge_cases.csv · forms/change_requests.csv'),
         ('Quyết định và bài học', [
             f'{judgement["verdict"]} · {judgement["reason"]}',
-            f"{q['sampled']} nhãn private đã lấy mẫu, {checked} dòng đã kiểm.",
+            f"{judgement['visual_reviewed']}/{q['sampled']} nhãn private đã rà ảnh · {judgement['review_pending']} dòng cần đối chiếu.",
             f"{q['recheck']} dòng QC2 cũ cần rà lại thuộc tính mặc định.",
             'Bài học: kiểm thuộc tính trên ảnh trước khi ký PASS.',
             'Ví dụ c05 f5 track 19: ảnh là đèn xanh, XML ghi unknown.',

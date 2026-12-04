@@ -1,15 +1,264 @@
 {
   "v0": {
     "c02": {
-      "missing": [
-        "cvat_export/c02/c02_ann2.xml"
-      ]
+      "c02_ann1/c02_ann2": {
+        "lane": {
+          "a": 32,
+          "b": 32,
+          "matched": 32,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polyline_mean_px": 2.450060602292773e-14,
+          "kappa": {
+            "position": {
+              "n": 32,
+              "value": 1.0
+            },
+            "style": {
+              "n": 32,
+              "value": null
+            },
+            "color": {
+              "n": 32,
+              "value": null
+            },
+            "kind": {
+              "n": 32,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "drivable": {
+          "a": 35,
+          "b": 35,
+          "matched": 35,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polyline_mean_px": null,
+          "kappa": {
+            "area_type": {
+              "n": 35,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "traffic_light": {
+          "a": 52,
+          "b": 52,
+          "matched": 52,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polyline_mean_px": null,
+          "kappa": {
+            "color": {
+              "n": 52,
+              "value": 1.0
+            },
+            "type": {
+              "n": 52,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "traffic_sign": {
+          "a": 152,
+          "b": 142,
+          "matched": 142,
+          "precision": 0.9342105263157895,
+          "recall": 1.0,
+          "f1": 0.9659863945578231,
+          "polyline_mean_px": null,
+          "kappa": {
+            "group": {
+              "n": 142,
+              "value": 1.0
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "road_curb": {
+          "a": 0,
+          "b": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "polyline_mean_px": null,
+          "kappa": {},
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        }
+      }
     },
     "c08": {
-      "missing": [
-        "cvat_export/c08/c08_ann1.xml",
-        "cvat_export/c08/c08_ann2.xml"
-      ]
+      "c08_ann1/c08_ann2": {
+        "lane": {
+          "a": 42,
+          "b": 33,
+          "matched": 33,
+          "precision": 0.7857142857142857,
+          "recall": 1.0,
+          "f1": 0.88,
+          "polyline_mean_px": 2.398947729856562e-14,
+          "kappa": {
+            "position": {
+              "n": 33,
+              "value": 1.0
+            },
+            "style": {
+              "n": 33,
+              "value": 1.0
+            },
+            "color": {
+              "n": 33,
+              "value": null
+            },
+            "kind": {
+              "n": 33,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "drivable": {
+          "a": 32,
+          "b": 20,
+          "matched": 20,
+          "precision": 0.625,
+          "recall": 1.0,
+          "f1": 0.7692307692307693,
+          "polyline_mean_px": null,
+          "kappa": {
+            "area_type": {
+              "n": 20,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "traffic_light": {
+          "a": 0,
+          "b": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "polyline_mean_px": null,
+          "kappa": {
+            "color": {
+              "n": 0,
+              "value": null
+            },
+            "type": {
+              "n": 0,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "traffic_sign": {
+          "a": 0,
+          "b": 0,
+          "matched": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "polyline_mean_px": null,
+          "kappa": {
+            "group": {
+              "n": 0,
+              "value": null
+            }
+          },
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        },
+        "road_curb": {
+          "a": 35,
+          "b": 35,
+          "matched": 35,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "polyline_mean_px": 2.7756557046605175e-14,
+          "kappa": {},
+          "id_switch": {
+            "a": 0,
+            "b": 0
+          },
+          "flicker": {
+            "a": [],
+            "b": []
+          }
+        }
+      }
     }
   },
   "v1": {

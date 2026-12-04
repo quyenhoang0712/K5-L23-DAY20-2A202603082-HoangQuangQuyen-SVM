@@ -1,29 +1,66 @@
 {
   "clips": {
     "c02": {
-      "missing": [
-        "cvat_export/c02/c02_gold.xml",
-        "cvat_export/c02/c02_ann2.xml"
-      ]
+      "cvat_export/c02/c02_ann1.xml": {
+        "f1_micro": 1.0,
+        "f1_by_class": {
+          "lane": 1.0,
+          "drivable": 1.0,
+          "traffic_light": 1.0,
+          "traffic_sign": 1.0,
+          "road_curb": null
+        }
+      },
+      "cvat_export/c02/c02_ann2.xml": {
+        "f1_micro": 0.981203007518797,
+        "f1_by_class": {
+          "lane": 1.0,
+          "drivable": 1.0,
+          "traffic_light": 1.0,
+          "traffic_sign": 0.9659863945578231,
+          "road_curb": null
+        }
+      }
     },
     "c08": {
-      "missing": [
-        "cvat_export/c08/c08_gold.xml",
-        "cvat_export/c08/c08_ann1.xml",
-        "cvat_export/c08/c08_ann2.xml"
-      ]
+      "cvat_export/c08/c08_ann1.xml": {
+        "f1_micro": 0.8934010152284264,
+        "f1_by_class": {
+          "lane": 0.88,
+          "drivable": 0.7692307692307693,
+          "traffic_light": null,
+          "traffic_sign": null,
+          "road_curb": 1.0
+        }
+      },
+      "cvat_export/c08/c08_ann2.xml": {
+        "f1_micro": 1.0,
+        "f1_by_class": {
+          "lane": 1.0,
+          "drivable": 1.0,
+          "traffic_light": null,
+          "traffic_sign": null,
+          "road_curb": 1.0
+        }
+      }
     }
   },
   "decision": {
     "verdict": "Hold",
-    "reason": "Mẫu đã kiểm 0/60. Cần kiểm thêm.",
-    "reviewed": 0,
-    "errors": {},
-    "major_rate": null,
+    "reason": "QCD-25 thiếu hồ sơ của 10 clip.",
+    "reviewed": 64,
+    "errors": {
+      "major": 27,
+      "minor": 14
+    },
+    "visual_reviewed": 64,
+    "visual_flagged": 41,
+    "review_pending": 23,
+    "major_rate": 0.421875,
     "qcd25_missing": 10,
     "qcd25_rejected": 0,
     "scene_short": 0,
     "pending_forms": 3,
-    "unresolved_cases": 74
+    "unresolved_cases": 73
   }
 }

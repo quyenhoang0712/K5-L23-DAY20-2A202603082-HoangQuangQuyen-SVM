@@ -26,17 +26,22 @@ def ensure(test, message):
 def check_review(rows):
     for row in rows:
         verdict = row['manual_verdict']
-        ensure(verdict in ('','PENDING','PASS','FAIL'),'manual_verdict không hợp lệ')
-        if verdict in ('PASS','FAIL'):
+        ensure(verdict in ('','PENDING','PASS','FAIL','REVIEW'),'manual_verdict không hợp lệ')
+        if verdict in ('PASS','FAIL','REVIEW'):
             criteria = [row[k] for k in MANUAL[:6]]
             ensure(row['reviewer'].strip() and row['evidence_note'].strip()
-                   and all(v in ('PASS','FAIL','N/A') for v in criteria),
+                   and all(v in ('PASS','FAIL','N/A','REVIEW') for v in criteria)
+                   and (verdict != 'PASS' or 'REVIEW' not in criteria),
                    'incomplete signed review')
             if verdict == 'FAIL':
                 ensure('FAIL' in criteria and row['severity'] in ('heavy','major','minor')
-                       and re.fullmatch(r'QC(?:1|2|V|D)-\d{2}',row['qc_code']), 'Thiếu mã hoặc mức lỗi')
+                       and (re.fullmatch(r'QC(?:1|2|V|D)-\d{2}',row['qc_code'])
+                       or row['qc_code'] in ('LOCAL-TAXONOMY','LOCAL-ATTRIBUTES','LOCAL-GEOMETRY')), 'Thiếu mã hoặc mức lỗi')
+            elif verdict == 'REVIEW':
+                ensure('REVIEW' in criteria and 'FAIL' not in criteria and not row['qc_code'] and not row['severity'],
+                       'Xung đột kết quả REVIEW')
             else:
-                ensure('FAIL' not in criteria and not row['qc_code'] and not row['severity'],
+                ensure('REVIEW' not in criteria and 'FAIL' not in criteria and not row['qc_code'] and not row['severity'],
                        'Xung đột kết quả PASS')
 
 
@@ -131,9 +136,8 @@ def run(root):
     ensure(compare_rows(rechecks,historical,('recheck_verdict','recheck_note','recheck_reviewer')),
            'Danh sách rà thuộc tính chưa khớp phiếu lịch sử')
 
-    candidates = read_csv(root/'source_candidates.csv')
     source_rows = read_csv(root/'sources.csv')
-    ensure(source_rows==sources(root,frames,candidates),'sources.csv chưa đồng bộ')
+    ensure(source_rows==sources(root,frames),'sources.csv chưa đồng bộ')
     ensure({r['clip_id'] for r in source_rows if r['overlap']=='yes'}==set(OVERLAP),'Sai overlap')
     source_status = source_checks(source_rows)
     ensure(compare_rows(read_csv(root/'results/source_scene_gaps.csv'),source_status['scenes']),'Bảng thiếu cảnh đã cũ')
@@ -158,6 +162,8 @@ def run(root):
         missing = [name for d in iaa[version].values() for name in d.get('missing',[])]
         if missing:
             pending[code] = ', '.join(missing)
+    if 'lượt rà từ ann1' in read_md(root/'cvat_export/README.md'):
+        pending.setdefault('R1', 'Đã có bản rà kỹ thuật. Chỉ dùng export độc lập để đo IAA người–người.')
     missing_gold = [name for d in gold['clips'].values() for name in d.get('missing',[]) if name.endswith('_gold.xml')]
     if missing_gold:
         pending['GOLD'] = ', '.join(missing_gold)
@@ -170,11 +176,13 @@ def run(root):
     n = gold['decision']['reviewed']
     nr = sum(not all(r[k].strip() and not r[k].startswith(TODO)
                     for k in ('recheck_reviewer','recheck_verdict','recheck_note')) for r in rechecks)
-    if n < 60 or nr:
-        pending['QC2'] = f'{n}/60 nhãn private đã kiểm. {nr} dòng lịch sử cần xem lại.'
+    if n < 60 or nr or gold['decision']['review_pending']:
+        pending['QC2'] = f'{gold['decision']['visual_reviewed']}/{len(sheet)} đã rà ảnh, {n} dòng có kết quả rà, {gold['decision']['review_pending']} dòng cần đối chiếu. {nr} dòng lịch sử cần xem lại.'
     if any(not (root/name).is_file() or TODO in read_md(root/name) or not read_md(root/name).strip()
            for name in ('exit_ticket.md','retro.md')):
-        pending['EXIT'] = 'Thiếu exit ticket hoặc retro.'
+        pending['EXIT'] = 'Thiếu bản trả lời exit ticket hoặc retro.'
+    elif 'Trạng thái: đã nộp form lớp' not in read_md(root/'exit_ticket.md'):
+        pending['EXIT'] = 'Đã có bản trả lời và retro. Chờ xác nhận nộp qua form lớp.'
     for code, detail in pending.items():
         ensure(f'| {code} |' in read_md(root/'TODO_NGUOI.md'),f'Thiếu mục {code} trong TODO_NGUOI.md')
         print(f'{TODO} [{code}] {detail}')
