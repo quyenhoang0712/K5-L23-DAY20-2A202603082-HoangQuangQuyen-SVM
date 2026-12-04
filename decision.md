@@ -42,31 +42,31 @@ Tuy nhiên, đây chỉ là kết quả so sánh giữa hai phiên bản dữ li
 
 ## 3. Quyết định nghiệm thu: HOLD
 
-Sau khi xem xét kết quả kiểm tra chất lượng và tình trạng hồ sơ hiện tại, nhóm thống nhất lựa chọn trạng thái **HOLD – Tạm giữ lô dữ liệu**.
+Nhóm Bộ Tứ Siêu Đẳng lựa chọn trạng thái HOLD – Tạm giữ lô dữ liệu, không kết luận PASS hay RELEASE.
 
-Mặc dù kết quả QC2 đạt yêu cầu theo xác nhận nội bộ và các lỗi hình học trên bản làm việc đã được khắc phục, lô dữ liệu vẫn chưa đủ điều kiện để kết luận PASS hoặc RELEASE.
+Vì sao không phải REWORK. Mẫu QC2 có 0 lỗi nghiêm trọng và 0% lỗi Major, thấp hơn ngưỡng 5%. Cả 7 bản ghi INVALID_GEOMETRY đã được sửa trên bản làm việc (ERROR: 7 → 0). Vì vậy không có căn cứ làm lại nhãn.
 
-Quyết định HOLD được đưa ra dựa trên các căn cứ sau:
+Vì sao không phải RELEASE. Kết quả PASS 80/80 chưa đủ làm bằng chứng nghiệm thu, do các lý do sau:
 
-- Hồ sơ nguồn dữ liệu chưa hoàn thiện, thuộc trường hợp ngoại lệ QCD-25.
-- Chưa có dữ liệu gán nhãn độc lập trong `cvat_export/` để thực hiện đánh giá IAA.
-- Chưa xác nhận tối thiểu 60 mẫu QC2 đã được review thuộc các clip private.
-- Guideline v1 và các trường hợp chưa thống nhất `CR-DAY20-01..03` vẫn đang chờ Coach phê duyệt.
+- Thiếu bằng chứng độc lập về nhãn. Chưa có cvat_export/ của từng annotator, chưa có team-gold, nên F1, Kappa, ID Switch và Flicker giữa người với người đều chưa đo được. F1 = 1,000 ở mục 2 chỉ là so sánh hai bản do máy tạo ra.
+- Mẫu QC2 chưa độc lập. Cả 80 dòng phiếu do một người điền, cũng là người dựng pipeline pre-label. Đây là xác nhận nội bộ của nhóm.
+- Chưa xác định được nhãn private. Toàn bộ 200 frame trong frame_map.csv còn ở trạng thái unassigned. Khi chốt 2 clip overlap, 8 clip riêng còn lại có 8 × 8 = 64 nhãn, đủ về số lượng so với ngưỡng 60. Điều kiện này chỉ được tính khi việc phân bổ clip được xác nhận và người review độc lập ký lại.
+- Hồ sơ nguồn chưa hoàn chỉnh (QCD-25). sources.csv trống ở 10/10 clip. Có 9 video YouTube ứng viên, giấy phép đều ghi Unverified, chưa ánh xạ được sang 10 clip. Nhóm áp dụng ngoại lệ QCD-25 để giữ lô thay vì từ chối.
 
 ## 4. Rủi ro và điều kiện xem xét lại
 
-Để bảo đảm chất lượng và tính minh bạch của dữ liệu trước khi nghiệm thu, nhóm cần hoàn thành các công việc sau:
+Rủi ro còn lại
 
-**Data Lead:** Hoàn thiện hồ sơ `sources.csv`, xác minh nguồn dữ liệu, thống nhất phân bổ 2 clip overlap và 8 clip private, đồng thời kiểm tra các tiêu chí QCD-26 và QCD-27.
-
-**Annotator và Reviewer:** Bổ sung đầy đủ các bản export độc lập trong `cvat_export/`, thống nhất bộ nhãn `team-gold`, thực hiện đánh giá độ đồng thuận và xác nhận ít nhất 60 nhãn private trong tổng số 80 mẫu QC2 đã ghi nhận PASS.
-
-**Guideline Owner:** Cập nhật mã form chính thức, bổ sung quyết định của Coach đối với các trường hợp `CR-DAY20-01..03` và hoàn thiện Guideline v1.
+- PASS 80/80 do một người xác nhận: có thể bỏ sót lỗi mà người tạo pipeline khó nhận ra.
+- Chưa đo đồng thuận: chưa chứng minh được guideline v1 cải thiện so với v0.
+- Nhãn gốc có độ ổn định thấp: 716 track chỉ xuất hiện 1 frame, 149 lần xuất hiện lại sau khi mất, 119 ứng viên đổi ánh xạ ID, nhưng chưa được review từng ca.
+- 9 chuyển tiếp SHAPE_JUMP mới (535 → 544) nằm trên 5 polygon drivable vừa sửa. Trước khi sửa, các polygon tự giao nên không đo được độ nhảy. Sau khi sửa mới lộ ra các chuyển tiếp vượt 10 px. Cần xem lại, nhất là c5 track 29 (IoU so với make_valid 0,8623) và c3 track 42 (0,9695), vì chính phép sửa có thể góp vào độ nhảy.
+- Đèn giao thông đều color=unknown: kết quả "0 flicker" của đèn chưa chứng minh được màu ổn định.
 
 ## 5. Kết luận
 
-Lô dữ liệu đã đạt được kết quả tích cực trong quá trình kiểm tra chất lượng nội bộ. Toàn bộ 7 lỗi hình học được phát hiện đã được xử lý trên bản làm việc, đồng thời 80 mẫu QC2 đều được nhóm xác nhận đạt yêu cầu.
+- Chất lượng hình học của lô dữ liệu đã được cải thiện rõ: 7 lỗi INVALID_GEOMETRY được xử lý trên bản làm việc, mẫu QC2 80 nhãn không ghi nhận lỗi nghiêm trọng hay lỗi Major. Đây là kết quả nội bộ, do một người xác nhận.
 
-Tuy nhiên, do còn thiếu các bằng chứng đánh giá độc lập, hồ sơ nguồn dữ liệu và quyết định phê duyệt Guideline, nhóm chưa thể xác nhận lô dữ liệu đủ điều kiện bàn giao.
+- Lô dữ liệu chưa thể bàn giao vì còn thiếu ba nhóm bằng chứng: gán nhãn độc lập để đo đồng thuận, hồ sơ nguồn và giấy phép, và phê duyệt của Coach đối với guideline.
 
-**Quyết định cuối cùng: HOLD.** Nhóm sẽ tiến hành đánh giá lại sau khi hoàn thành đầy đủ các yêu cầu còn thiếu và có đủ bằng chứng đáp ứng tiêu chí nghiệm thu.
+- Quyết định cuối cùng: HOLD. Nhóm sẽ đánh giá lại khi đã bổ sung đủ các điều kiện ở mục 4. Kết quả đánh giá lại có thể là RELEASE nếu đạt toàn bộ cổng, hoặc REWORK nếu phát hiện lỗi nghiêm trọng hay tỷ lệ lỗi Major vượt 5%.
