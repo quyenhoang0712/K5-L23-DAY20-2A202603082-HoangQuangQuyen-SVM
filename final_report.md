@@ -1,6 +1,26 @@
 # Báo cáo cuối kỳ thực hành Day 20 Road/SVM
 
-**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` mang cùng hình học lỗi tại `c8` track `14` f17) tự giao. Ở bước hiệu chỉnh hình học, cả 7 bản ghi tự giao đã được kiểm chứng trên ảnh gốc/frame liền kề và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, `80/80` nhãn QC2 đang `PENDING`, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
+<!-- QC2_REVIEW_UPDATE_START -->
+
+**Cập nhật kết quả QC lượt 2 — 04/12/2026.** QC2: **PASS theo xác nhận của nhóm**; phiếu đã ghi 80/80 PASS, 0/80 FAIL, lỗi nặng 0, major 0/80 (0.0%), minor 0.
+
+Phạm vi: bản `results/working_labels/` (0 ERROR tự động, 1.409 REVIEW lịch sử). Kết quả QC2 không thay thế IAA người–người, hồ sơ nguồn, phê duyệt coach hoặc Team-Gold. Do chưa có phân bổ 2 overlap / 8 private đã xác nhận, cổng ≥60 nhãn private và quyết định toàn lô HOLD vẫn được giữ nguyên.
+
+<!-- QC2_REVIEW_UPDATE_END -->
+
+## Thông tin nhóm và phân công công việc
+
+**Tên nhóm:** Bộ Tứ Siêu Đẳng
+
+| Họ và tên | MSHV | Vai trò | Công việc phụ trách |
+|---|---|---|---|
+| Hoàng Quảng Quyền | 2A202603082 | Team Leader / Technical Lead | Điều phối nhóm, Guideline, Pre-label, AutoFix, Calibration, Final QC và quản lý repository. |
+| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | Triển khai công cụ IAA, phân tích kết quả thực nghiệm và viết báo cáo. |
+| Hoàng Kim Chi | 2A202603172 | Data Preparation | Tìm kiếm video nguồn, cắt clip và chuẩn bị dữ liệu hình ảnh. |
+| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập dữ liệu, trích xuất frame và chuẩn hóa dataset. |
+
+
+**HOLD cho lô 10 clip tại ngày 04/12/2026.** Toàn bộ 200 ảnh khớp manifest V4. Trên bản V4 gốc (`results/prelabel_v4/`), hình học hai bản máy khớp theo ngưỡng khi dùng `make_valid`, nhưng có 6 polygon `drivable` visible (cùng 1 mốc `outside=1` mang cùng hình học lỗi tại `c8` track `14` f17) tự giao. Ở bước hiệu chỉnh hình học, cả 7 bản ghi tự giao đã được kiểm chứng trên ảnh gốc/frame liền kề và sửa sạch trên bản sao làm việc (`results/working_labels/`, `INVALID_GEOMETRY: 7 → 0`), giữ nguyên hồ sơ V4 gốc. Tuy nhiên, lô vẫn phải **HOLD** vì thiếu chứng từ nguồn (`QCD-25`), lệch quy ước tên ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết, và `CR-DAY20-01..03` chờ coach duyệt. [Memo 5 dòng](decision.md)
 
 ## Kết quả theo clip
 
@@ -37,7 +57,7 @@ Trên V4 gốc có **1.400 REVIEW** (716 + 149 + 535) và **7 ERROR**. Trên b�
 
 ## Mẫu QC2 và Calibration
 
-80 dòng tương ứng 71 track trên 75 cặp clip–frame, phủ 46 tổ hợp clip–lớp có nhãn. Công cụ chia theo clip rồi luân phiên các lớp hiện diện, xáo trộn với seed 20 và rút không hoàn lại. Mỗi clip có 8 dòng: 13 `lane`, 13 `road_curb`, 21 `drivable`, 17 `traffic_light` và 16 `traffic_sign`. V4 chưa phân overlap/private nên chưa thể ký xác nhận dòng nào là private. Khi nhóm xác định đúng hai overlap, tám clip riêng còn lại có 64 dòng sẵn để kiểm. Tỷ lệ lỗi nặng/chính/nhẹ đều `N/A` do 0/80 dòng đã ký. [Phiếu QC2](qc2_sheet.csv)
+80 dòng tương ứng 71 track trên 75 cặp clip–frame, phủ 46 tổ hợp clip–lớp có nhãn. Công cụ chia theo clip rồi luân phiên các lớp hiện diện, xáo trộn với seed 20 và rút không hoàn lại. Mỗi clip có 8 dòng: 13 `lane`, 13 `road_curb`, 21 `drivable`, 17 `traffic_light` và 16 `traffic_sign`. V4 chưa phân overlap/private nên chưa thể ký xác nhận dòng nào là private. Khi nhóm xác định đúng hai overlap, tám clip riêng còn lại có 64 dòng sẵn để kiểm. QC2: **PASS theo xác nhận tổng hợp của nhóm** sau khi kiểm 80 mẫu trên bản làm việc: không có lỗi nặng, tỷ lệ lỗi major không vượt 5%. Chưa có số đếm lỗi chính xác hoặc kết quả chi tiết đầy đủ theo từng nhãn trong phiếu CSV; không suy ra 80/80 PASS. [Phiếu QC2](qc2_sheet.csv)
 
 Tám ca Calibration (`EC-01`–`EC-08`) có liên kết đến ảnh, frame, track và cờ gốc. Sáu ca bổ sung (`EC-09`–`EC-14`) dẫn đến từng polygon visible tự giao và hiện mang trạng thái `FIXED_ON_WORKING_COPY` kèm log trước/sau (`IoU vs make_valid` từ `0,8623` đến `1,0000`). Ba đề xuất (`CR-DAY20-01`–`03`) làm rõ quy tắc nối ID, vùng `drivable` và phân biệt `lane`/`road_curb` vẫn ở mã tạm chờ coach duyệt. PDF v1 trình bày quy tắc để xét duyệt; PDF v0 tóm lược hồi cứu từ tài liệu v0 tham chiếu. [Edge cases](edge_cases.csv) · [Nhật ký thay đổi](changelog.md)
 
@@ -46,3 +66,24 @@ Tám ca Calibration (`EC-01`–`EC-08`) có liên kết đến ảnh, frame, tra
 1. Data lead hoàn thiện nguồn/quyền sử dụng từng clip trong `sources.csv` (`QCD-25`), chuẩn hóa tên ảnh theo mẫu (`QCD-27`), xác nhận 2 overlap và 8 private, và kiểm `QCD-26` cho mọi ảnh đưa ra ngoài thư mục nhóm.
 2. Annotator và reviewer tiếp nhận bản sao đã sửa hình học (`results/working_labels/`), xuất đủ `cvat_export/` độc lập theo người/vòng, đánh giá 10 track pilot, kiểm cờ ID/occlusion/thuộc tính, và chốt `team-gold` cho 2 overlap.
 3. Guideline owner ghi mã form thật và quyết định `Approve` của coach cho `CR-DAY20-01..03`. Reviewer kiểm tối thiểu 60 nhãn clip riêng trên `qc2_sheet.csv`, ghi mã/mức lỗi và áp lại quy tắc Release/Hold/Rework của đề. [Trạng thái từng sản phẩm](validation_report.md)
+
+## Nguồn dữ liệu
+
+Nguồn video giao thông được thu thập bởi Hoàng Kim Chi và Phạm Gia Bách.
+
+| STT | Nguồn video YouTube |
+|---|---|
+| 1 | [Video V01](https://www.youtube.com/watch?v=CYk9KQenuiI) |
+| 2 | [Video V02](https://www.youtube.com/watch?v=bYwS4tpTO1k) |
+| 3 | [Video V03](https://www.youtube.com/watch?v=Mcks6MMxdZE) |
+| 4 | [Video V04](https://www.youtube.com/watch?v=yeEtRakIqaE) |
+| 5 | [Video V05](https://www.youtube.com/watch?v=jFxy3yA_kso) |
+| 6 | [Video V06](https://www.youtube.com/watch?v=v90u8u5tY4A) |
+| 7 | [Video V07](https://www.youtube.com/watch?v=K0J774huqTQ&t=722s) |
+| 8 | [Video V08](https://www.youtube.com/watch?v=NiDCWR_RqC8) |
+| 9 | [Video V09](https://www.youtube.com/watch?v=WSEACLDBfgU&t=5s) |
+
+Danh sách gồm 9 nguồn đã ghi nhận. Nguồn thứ 10, quyền sử dụng và ánh xạ từng clip cần được xác minh.
+
+Danh sách nguồn: [source_candidates.csv](source_candidates.csv).
+Hồ sơ từng clip: [sources.csv](sources.csv).

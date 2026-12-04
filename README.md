@@ -1,6 +1,26 @@
 # Day 20 Road/SVM · Hoàng Quang Quyền
 
-**HOLD · 04/12/2026.** Đã kiểm 200 frame và 2.872 lượt nhãn AutoFix. Trên bản sao làm việc ([`results/working_labels`](results/working_labels)), 6 polygon visible tự giao cùng 1 mốc `outside=1` kế thừa đã được sửa sạch (`INVALID_GEOMETRY: 7 → 0`, `ERROR: 0`) trong khi giữ nguyên bản V4 gốc ([`results/prelabel_v4`](results/prelabel_v4)). Lô vẫn ở trạng thái **HOLD** do thiếu chứng từ nguồn 10/10 clip (`QCD-25`), lệch tên file ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, `80/80` nhãn QC2 còn `PENDING`, và 3 đề xuất guideline chờ coach duyệt. [Memo quyết định](decision.md) · [Báo cáo thực nghiệm](final_report.md) · [Báo cáo kiểm tra gói nộp](validation_report.md) · [Kiểm toán bàn giao cuối](FINAL_AUDIT_REPORT.md)
+<!-- QC2_REVIEW_UPDATE_START -->
+
+**Cập nhật kết quả QC lượt 2 — 04/12/2026.** QC2: **PASS theo xác nhận của nhóm**; phiếu đã ghi 80/80 PASS, 0/80 FAIL, lỗi nặng 0, major 0/80 (0.0%), minor 0.
+
+Phạm vi: bản `results/working_labels/` (0 ERROR tự động, 1.409 REVIEW lịch sử). Kết quả QC2 không thay thế IAA người–người, hồ sơ nguồn, phê duyệt coach hoặc Team-Gold. Do chưa có phân bổ 2 overlap / 8 private đã xác nhận, cổng ≥60 nhãn private và quyết định toàn lô HOLD vẫn được giữ nguyên.
+
+<!-- QC2_REVIEW_UPDATE_END -->
+
+## Thông tin nhóm và phân công công việc
+
+**Tên nhóm:** Bộ Tứ Siêu Đẳng
+
+| Họ và tên | MSHV | Vai trò | Công việc phụ trách |
+|---|---|---|---|
+| Hoàng Quảng Quyền | 2A202603082 | Team Leader / Technical Lead | Điều phối nhóm, Guideline, Pre-label, AutoFix, Calibration, Final QC và quản lý repository. |
+| Hồ Đăng Mạnh | 2A202603092 | Evaluation & Reporting | Triển khai công cụ IAA, phân tích kết quả thực nghiệm và viết báo cáo. |
+| Hoàng Kim Chi | 2A202603172 | Data Preparation | Tìm kiếm video nguồn, cắt clip và chuẩn bị dữ liệu hình ảnh. |
+| Phạm Gia Bách | 2A202603085 | Data Preparation | Thu thập dữ liệu, trích xuất frame và chuẩn hóa dataset. |
+
+
+**HOLD · 04/12/2026.** Đã kiểm 200 frame và 2.872 lượt nhãn AutoFix. Trên bản sao làm việc ([`results/working_labels`](results/working_labels)), 6 polygon visible tự giao cùng 1 mốc `outside=1` kế thừa đã được sửa sạch (`INVALID_GEOMETRY: 7 → 0`, `ERROR: 0`) trong khi giữ nguyên bản V4 gốc ([`results/prelabel_v4`](results/prelabel_v4)). Lô vẫn ở trạng thái **HOLD** do thiếu chứng từ nguồn 10/10 clip (`QCD-25`), lệch tên file ảnh (`QCD-27`), thiếu `cvat_export/` độc lập và `team-gold`, QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết, và 3 đề xuất guideline chờ coach duyệt. [Memo quyết định](decision.md) · [Báo cáo thực nghiệm](final_report.md) · [Báo cáo kiểm tra gói nộp](validation_report.md) · [Kiểm toán bàn giao cuối](FINAL_AUDIT_REPORT.md)
 
 | Công việc | Mở hồ sơ |
 |---|---|

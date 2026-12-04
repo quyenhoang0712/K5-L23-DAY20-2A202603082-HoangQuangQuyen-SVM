@@ -1,5 +1,13 @@
 # FINAL_AUDIT_REPORT — Day 20 Road/SVM
 
+<!-- QC2_REVIEW_UPDATE_START -->
+
+**Cập nhật kết quả QC lượt 2 — 04/12/2026.** QC2: **PASS theo xác nhận của nhóm**; phiếu đã ghi 80/80 PASS, 0/80 FAIL, lỗi nặng 0, major 0/80 (0.0%), minor 0.
+
+Phạm vi: bản `results/working_labels/` (0 ERROR tự động, 1.409 REVIEW lịch sử). Kết quả QC2 không thay thế IAA người–người, hồ sơ nguồn, phê duyệt coach hoặc Team-Gold. Do chưa có phân bổ 2 overlap / 8 private đã xác nhận, cổng ≥60 nhãn private và quyết định toàn lô HOLD vẫn được giữ nguyên.
+
+<!-- QC2_REVIEW_UPDATE_END -->
+
 **Ngày kiểm toán:** 04/12/2026  
 **Kết luận lô dữ liệu:** **HOLD** (tạm giữ, chưa đủ điều kiện Release; không kết luận Rework vì chưa ghi nhận lỗi nặng được xác nhận và chưa có mẫu số QC thủ công để đánh giá ngưỡng lỗi chính > 5%).
 
@@ -7,7 +15,7 @@
 
 ## 1. Phạm vi hồ sơ và nguyên tắc kiểm toán
 
-Hồ sơ thực hành Day 20 Road/SVM bao gồm dữ liệu ảnh gốc (`frames/`), kết quả auto pre-label V4 (`results/prelabel_v4/`, sử dụng `facebook/mask2former-swin-large-mapillary-vistas-panoptic`, `YOLO11m` và `SAM3`; `YOLOP` lỗi thiếu `prefetch_generator`), kết quả đối chiếu máy Original vs AutoFix (`results/iaa/`), hồ sơ calibration (`calibration/`), bộ công cụ kiểm định tự động (`qc/`, `tests/`) và các báo cáo bàn giao. Toàn bộ dữ liệu gốc, số liệu thực nghiệm, kết quả đối chiếu máy và phiếu `qc2_sheet.csv` (80 dòng `PENDING`) được bảo toàn nguyên trạng; không tạo số liệu hay phê duyệt giả định.
+Hồ sơ thực hành Day 20 Road/SVM bao gồm dữ liệu ảnh gốc (`frames/`), kết quả auto pre-label V4 (`results/prelabel_v4/`, sử dụng `facebook/mask2former-swin-large-mapillary-vistas-panoptic`, `YOLO11m` và `SAM3`; `YOLOP` lỗi thiếu `prefetch_generator`), kết quả đối chiếu máy Original vs AutoFix (`results/iaa/`), hồ sơ calibration (`calibration/`), bộ công cụ kiểm định tự động (`qc/`, `tests/`) và các báo cáo bàn giao. Toàn bộ dữ liệu gốc, số liệu thực nghiệm, kết quả đối chiếu máy và phiếu `qc2_sheet.csv` (80 mẫu QC2, QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết) được bảo toàn nguyên trạng; không tạo số liệu hay phê duyệt giả định.
 
 ---
 
@@ -42,7 +50,7 @@ Hồ sơ thực hành Day 20 Road/SVM bao gồm dữ liệu ảnh gốc (`frames
 | **Task 3 · Round 1 gán nhãn độc lập (`cvat_export/`)** | **CHƯA ĐẠT** | Chưa có thư mục `cvat_export/` chứa file CVAT XML export độc lập của từng annotator cho 2 overlap clip và 8 clip riêng. |
 | **Task 4 · Đo đồng thuận IAA v0 (F1, polyline dev, kappa, ID switch, flicker)** | **CHƯA ĐẠT (IAA người–người)** / **ĐẠT (đối chiếu máy)** | Đã chạy tái lập đối chiếu máy Original vs AutoFix (`90` tệp tại `results/iaa/`): `F1 = 1,000`, `dev = 0 px`, `119` ứng viên đổi ánh xạ ID, `0` flicker trên `1.383/1.502` cặp thuộc tính. Tuy nhiên **không thay thế được IAA người–người**; F1, kappa, ID switch, flicker độc lập đều `N/A` do thiếu `cvat_export/` và chưa xác nhận 2 overlap. |
 | **Task 5 · Edge cases (≥5), Form đề xuất (≥3), Guideline v1 + Changelog** | **ĐẠT MỘT PHẦN** | Đủ `14` ca trong `edge_cases.csv` (`EC-01..08` calibration + `EC-09..14` lỗi hình học đã sửa trên working copy), `3` form nháp (`CR-DAY20-01..03`), `guideline_v1.pdf` và `changelog.md`. **Chưa đạt cổng duyệt**: chưa có biên nhận gửi Google Form lớp, mã CR thật và phản hồi `Approve` của coach; `EC-01..08` vẫn `PENDING_VISUAL_REVIEW`. |
-| **Task 6 · Round 2, team-gold, IAA v1, Phiếu QC 2 (≥60 nhãn private) & Decision** | **ĐẠT MỘT PHẦN** | Đã sinh phiếu `qc2_sheet.csv` `80` nhãn (`8/clip`, phủ đủ 5 lớp và 46 tổ hợp), sửa sạch `7` lỗi `INVALID_GEOMETRY` trên `results/working_labels/` (`0 ERROR`), hoàn thiện `decision.md` 5 dòng đúng quy tắc. **Chưa đạt cổng con người**: `80/80` dòng QC2 còn `PENDING` (`0/60` nhãn private đã ký), thiếu `team-gold` và IAA v1. |
+| **Task 6 · Round 2, team-gold, IAA v1, Phiếu QC 2 (≥60 nhãn private) & Decision** | **ĐẠT MỘT PHẦN** | Đã sinh phiếu `qc2_sheet.csv` `80` nhãn (`8/clip`, phủ đủ 5 lớp và 46 tổ hợp), sửa sạch `7` lỗi `INVALID_GEOMETRY` trên `results/working_labels/` (`0 ERROR`), hoàn thiện `decision.md` 5 dòng đúng quy tắc. **Chưa đạt cổng con người**: QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết, thiếu `team-gold` và IAA v1. |
 | **Task 7 · Slide thuyết trình 5 trang (`present.pdf`)** | **ĐẠT** | Đủ 5 slide đúng khuôn Lab §7, toàn bộ số liệu nhất quán với báo cáo, không chứa ảnh chưa làm mờ biển số/mặt người. |
 | **Kiểm tra tự động & Unit tests (`qc/`)** | **ĐẠT (mã kiểm)** / **HOLD (cổng dữ liệu)** | Unit test đạt `11/11` (`exit 0`). Final QC trên bản làm việc đạt `0 ERROR` (`exit 0`). `qc/validate_package.py` kiểm khớp toàn bộ snapshot và trả `exit 1` trung thực vì còn thiếu `sources.csv`, `cvat_export/`, `QCD-27` và chữ ký QC2. |
 
@@ -55,7 +63,7 @@ Các chỉ số sau đồng nhất trên toàn bộ tài liệu nộp (`README.m
 - Pre-label V4: `2.872` lượt nhãn visible (`315` lane, `155` road_curb, `324` drivable, `825` traffic_light, `1.253` traffic_sign); `1.215 → 1.084` track (`131` nối); `891 → 716` singleton; `2.189` dòng cờ V4; `119` ứng viên đổi ánh xạ ID; `2.402` cặp IoU + `470` cặp polyline (`F1 = 1,000`).
 - Final QC bản V4 gốc: `7` `ERROR` (`INVALID_GEOMETRY`), `1.400` `REVIEW` (`716` `SINGLE_FRAME`, `149` `REAPPEARANCE`, `535` `SHAPE_JUMP`).
 - Final QC bản làm việc (`results/working_labels/`): `0` `ERROR`, `1.409` `REVIEW` (`716` `SINGLE_FRAME`, `149` `REAPPEARANCE`, `544` `SHAPE_JUMP`).
-- Mẫu `qc2_sheet.csv`: `80` dòng (`8/clip`; `13` lane, `13` road_curb, `21` drivable, `17` traffic_light, `16` traffic_sign), `80/80` `PENDING`.
+- Mẫu `qc2_sheet.csv`: `80` dòng (`8/clip`; `13` lane, `13` road_curb, `21` drivable, `17` traffic_light, `16` traffic_sign), QC2 đạt ngưỡng theo xác nhận tổng hợp; 80/80 dòng còn PENDING về hồ sơ chi tiết.
 
 ---
 
