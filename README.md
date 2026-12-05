@@ -1,11 +1,11 @@
 # Lab Day 20 Road/SVM · Bộ Tứ Siêu Đẳng
 
-| Thành viên | MSHV | Phần việc chính |
-| --- | --- | --- |
-| Hoàng Quang Quyền | 2A202603082 | Pre-label, AutoFix, quản lý repo |
-| Hồ Đăng Mạnh | 2A202603092 | Đo đồng thuận, calibration, báo cáo |
-| Hoàng Kim Chi | 2A202603172 | Dữ liệu, guideline, rà nhãn |
-| Phạm Gia Bách | 2A202603085 | Dữ liệu, frame, QC |
+| Thành viên | MSHV | GitHub | Phần việc chính |
+| --- | --- | --- | --- |
+| Hoàng Quang Quyền | 2A202603082 | quyenhoang0712 | Pre-label, AutoFix, quản lý repo |
+| Hồ Đăng Mạnh | 2A202603092 | | Đo đồng thuận, calibration, báo cáo |
+| Hoàng Kim Chi | 2A202603172 | Cheese1501, SchemeCheese | Dữ liệu, guideline, rà nhãn |
+| Phạm Gia Bách | 2A202603085 | | Dữ liệu, frame, QC |
 
 ## Sản phẩm nộp (theo mục 7 của đề)
 
