@@ -1,7 +1,0 @@
-﻿annotator,label,attribute,eligible_adjacent_pairs,changes,confirmed_flicker,pending,flicker_rate
-c3_autofix,lane,color,14,0,0,0,0.0
-c3_autofix,lane,style,14,0,0,0,0.0
-c3_autofix,traffic_sign,group,92,0,0,0,0.0
-c3_original,lane,color,14,0,0,0,0.0
-c3_original,lane,style,14,0,0,0,0.0
-c3_original,traffic_sign,group,81,0,0,0,0.0

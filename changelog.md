@@ -1,13 +1,11 @@
-# Changelog v0 → v1
+# Nhật ký thay đổi guideline v0 → v1
 
-| Mã nội bộ | Trạng thái | Mã lớp cấp | Kết quả |
-| --- | --- | --- | --- |
-| CR-BTSD-01 | chờ coach duyệt | TODO(người): ghi mã lớp cấp | TODO(người): ghi kết quả và ngày |
-| CR-BTSD-02 | chờ coach duyệt | TODO(người): ghi mã lớp cấp | TODO(người): ghi kết quả và ngày |
-| CR-BTSD-03 | chờ coach duyệt | TODO(người): ghi mã lớp cấp | TODO(người): ghi kết quả và ngày |
-| CR-DAY20-02 | tùy chọn | TODO(người): ghi mã lớp cấp | TODO(người): ghi kết quả và ngày |
+| Form | Nội dung | Trạng thái | Mã form lớp | Kết quả |
+| --- | --- | --- | --- | --- |
+| CR-BTSD-01 | Tiêu chí giữ ID khi mất dấu ≤ 2 frame | Chờ coach duyệt | Chưa có | Chưa có |
+| CR-BTSD-02 | Đèn vàng nhấp nháy gán `yellow` cả pha tắt | Chờ coach duyệt | Chưa có | Chưa có |
+| CR-BTSD-03 | Các vật không phải biển báo | Chờ coach duyệt | Chưa có | Chưa có |
+| CR-DAY20-02 | Vùng drivable bị xe che (form thêm) | Chưa gửi | Chưa có | Chưa có |
 
-- CR-BTSD-01 bổ sung tiêu chí giữ ID.
-- CR-BTSD-02 quy định nhãn của đèn vàng nhấp nháy.
-- CR-BTSD-03 làm rõ các vật bị loại khỏi traffic_sign.
-- CR-DAY20-02 làm rõ vùng drivable bị che. Form tùy chọn.
+- **v0 (04/12/2026):** 5 lớp lane, road_curb, drivable, traffic_light, traffic_sign. Dùng cho Round 1.
+- **v1 dự thảo (05/12/2026):** thêm 3 quy tắc từ CR-BTSD-01..03. Chỉ áp dụng chính thức quy tắc nào được coach duyệt.

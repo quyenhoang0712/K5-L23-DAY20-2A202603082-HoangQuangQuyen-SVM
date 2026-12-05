@@ -1,29 +1,47 @@
-# Đồng thuận người–người và team-gold
+# Đồng thuận giữa các bản gán · c02 và c08
 
-| Round | Clip | Cặp | Lớp hoặc việc còn thiếu | F1 | Lệch px | Kappa | ID switch A/B ; flicker A/B |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| v0 | c02 | c02_ann1/c02_ann2 | lane | 1.000 | 0.000 | position 1.000 (n=32), style không xác định (n=32), color không xác định (n=32), kind không xác định (n=32) | 0/0; 0/0 |
-| v0 | c02 | c02_ann1/c02_ann2 | drivable | 1.000 | không xác định | area_type không xác định (n=35) | 0/0; 0/0 |
-| v0 | c02 | c02_ann1/c02_ann2 | traffic_light | 1.000 | không xác định | color 1.000 (n=52), type không xác định (n=52) | 0/0; 0/0 |
-| v0 | c02 | c02_ann1/c02_ann2 | traffic_sign | 0.966 | không xác định | group 1.000 (n=142) | 0/0; 0/0 |
-| v0 | c02 | c02_ann1/c02_ann2 | road_curb | không xác định | không xác định | — | 0/0; 0/0 |
-| v0 | c08 | c08_ann1/c08_ann2 | lane | 0.880 | 0.000 | position 1.000 (n=33), style 1.000 (n=33), color không xác định (n=33), kind không xác định (n=33) | 0/0; 0/0 |
-| v0 | c08 | c08_ann1/c08_ann2 | drivable | 0.769 | không xác định | area_type không xác định (n=20) | 0/0; 0/0 |
-| v0 | c08 | c08_ann1/c08_ann2 | traffic_light | không xác định | không xác định | color không xác định (n=0), type không xác định (n=0) | 0/0; 0/0 |
-| v0 | c08 | c08_ann1/c08_ann2 | traffic_sign | không xác định | không xác định | group không xác định (n=0) | 0/0; 0/0 |
-| v0 | c08 | c08_ann1/c08_ann2 | road_curb | 1.000 | 0.000 | — | 0/0; 0/0 |
-| v1 | c02 | — | TODO(người): cvat_export/v1/c02/c02_ann1.xml, cvat_export/v1/c02/c02_ann2.xml | — | — | — | — |
-| v1 | c08 | — | TODO(người): cvat_export/v1/c08/c08_ann1.xml, cvat_export/v1/c08/c08_ann2.xml | — | — | — | — |
+Nhóm chọn 2 overlap clip khác nhau về độ khó:
 
-| Clip | Export so với team-gold | F1 micro |
+- **c02:** giao lộ có đèn, ban đêm, nhiều biển.
+- **c08:** hẻm, vạch mòn, bị xe che ở f9 và f16.
+
+**Lưu ý:** số v0 đo giữa các bản đã rà của nhóm (c02_ann2 rà lại từ ann1; hai bản c08 cùng xuất phát từ một bản làm việc), không phải bản gán thô của từng người. Vì vậy F1 và kappa cao hơn mức đồng thuận thật. Round v1 chưa gán lại nên chưa có số.
+
+## Round v0
+
+Cách đo: ghép từng frame, cùng lớp, một–một. Box và polygon khớp khi IoU ≥ 0,5. Polyline khớp khi lệch trung bình ≤ 5 px.
+
+| Clip | Lớp | F1 | Lệch polyline (px) | Kappa | ID switch | Flicker |
+| --- | --- | --- | --- | --- | --- | --- |
+| c02 | lane | 1,000 | 0,0 | position 1,000 | 0 | 0 |
+| c02 | drivable | 1,000 | — | không tính được (một giá trị) | 0 | 0 |
+| c02 | traffic_light | 1,000 | — | color 1,000 | 0 | 0 |
+| c02 | traffic_sign | 0,966 | — | group 1,000 | 0 | 0 |
+| c08 | lane | 0,880 | 0,0 | position 1,000; style 1,000 | 0 | 0 |
+| c08 | drivable | 0,769 | — | không tính được (một giá trị) | 0 | 0 |
+| c08 | road_curb | 1,000 | 0,0 | — | 0 | 0 |
+
+c02 không có road_curb; c08 không có đèn và biển. Kappa "không tính được" là khi cả hai bản chỉ dùng một giá trị.
+
+Tổng hai clip: F1 0,957 · kappa trung bình 1,000 · ID switch 0.
+
+Chênh lệch chính:
+
+- **c02 traffic_sign:** ann2 bỏ 2 track 12 và 155 (10 box) vì chưa chắc là mặt biển.
+- **c08 lane:** ann1 có 42 nét, ann2 có 33 nét. Ann2 bỏ thêm track 1, 12, 13 chạy sát mép đường vì chưa chắc là vạch làn.
+- **c08 drivable:** ann1 có 32 vùng, ann2 có 20 vùng. Ann2 bỏ các vùng rời 6, 8, 14 vì thiếu căn cứ là vùng xe chạy được.
+
+## So với team-gold
+
+| Clip | Bản gán | F1 so với gold |
 | --- | --- | --- |
-| c02 | cvat_export/c02/c02_ann1.xml | 1.000 |
-| c02 | cvat_export/c02/c02_ann2.xml | 0.981 |
-| c08 | cvat_export/c08/c08_ann1.xml | 0.893 |
-| c08 | cvat_export/c08/c08_ann2.xml | 1.000 |
+| c02 | c02_ann1 | 1,000 |
+| c02 | c02_ann2 | 0,981 |
+| c08 | c08_ann1 | 0,893 |
+| c08 | c08_ann2 | 1,000 |
 
-Các cặp v0 trong bảng bao gồm bản rà kỹ thuật có chung đầu vào hoặc kế thừa ann1. Chỉ số thể hiện chênh lệch giữa các bản. Ghép từng frame, cùng lớp và một–một. Dùng IoU ≥ 0,5 cho box và polygon. Dùng khoảng cách hai chiều trung bình từ điểm lấy mẫu theo độ dài tới đường còn lại cho polyline, ngưỡng ≤ 5 px. Kappa tính trên nhãn ghép có thuộc tính ở cả hai bản. Kappa thiếu biến thiên được ghi không xác định.
+Gold c02 lấy từ ann1 và chỉnh lại box biển P.102 (track 24) ở f7–f8. Gold c08 chọn đúng bản ann2.
 
-ID switch đếm đổi ID ánh xạ qua hai frame liền nhau. Mỗi bản có hệ ID riêng. Flicker đánh dấu đổi thuộc tính khi thuộc tính tương ứng ở bản còn lại giữ nguyên. Reviewer cần xem ảnh để xác nhận biến động thực tế. So sánh Original–AutoFix lịch sử lưu ở `results/iaa/`.
+## Round v1
 
-Chạy `python -X utf8 qc/iaa_video.py` và `python -X utf8 qc/gold_compare.py`. Xem `results/iaa_video.json` và `results/gold_compare.json`.
+Chưa có. Cần gán lại c02 và c08 theo guideline v1 sau khi coach duyệt form, rồi đo lại cùng cách trên.

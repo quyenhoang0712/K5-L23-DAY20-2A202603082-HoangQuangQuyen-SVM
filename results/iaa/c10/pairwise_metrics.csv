@@ -1,6 +1,0 @@
-﻿pair,label,n_a,n_b,matched,precision,recall,f1,matched_polyline_mean_px,id_switch_candidates,kappa_occluded,n_occluded,missing_occluded,agreement_occluded,kappa_style,n_style,missing_style,agreement_style,kappa_color,n_color,missing_color,agreement_color,kappa_group,n_group,missing_group,agreement_group
-c10_original vs c10_autofix,drivable,34,34,34,1.0,1.0,1.0,,0,,34,0,1.0,,,,,,,,,,,,
-c10_original vs c10_autofix,lane,39,39,39,1.0,1.0,1.0,0.0,0,,39,0,1.0,,39.0,0.0,1.0,,39.0,0.0,1.0,,,,
-c10_original vs c10_autofix,road_curb,16,16,16,1.0,1.0,1.0,0.0,0,,16,0,1.0,,,,,,,,,,,,
-c10_original vs c10_autofix,traffic_light,113,113,113,1.0,1.0,1.0,,0,,113,0,1.0,,,,,,113.0,0.0,1.0,,,,
-c10_original vs c10_autofix,traffic_sign,121,121,121,1.0,1.0,1.0,,4,,121,0,1.0,,,,,,,,,,121.0,0.0,1.0
