@@ -50,13 +50,18 @@
     "reason": "QCD-25 thiếu hồ sơ của 10 clip.",
     "reviewed": 64,
     "errors": {
-      "major": 27,
-      "minor": 14
+      "major": 35,
+      "minor": 17
+    },
+    "qc2_verdicts": {
+      "FAIL": 52,
+      "PASS": 5,
+      "REVIEW": 7
     },
     "visual_reviewed": 64,
-    "visual_flagged": 41,
-    "review_pending": 23,
-    "major_rate": 0.421875,
+    "visual_flagged": 52,
+    "review_pending": 7,
+    "major_rate": 0.546875,
     "qcd25_missing": 10,
     "qcd25_rejected": 0,
     "scene_short": 0,

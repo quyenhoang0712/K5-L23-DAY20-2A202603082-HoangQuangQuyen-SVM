@@ -20,6 +20,7 @@ def decision(rows, sources, forms, cases):
     visual_flagged = sum(any(r.get('manual_'+k)=='FAIL' for k in
                              ('taxonomy','attributes','geometry','tracking','occlusion','flickering'))
                          for r in visual)
+    verdict_counts = Counter(r['manual_verdict'] for r in reviewed)
     errors = Counter(r['severity'] for r in reviewed if r['manual_verdict']=='FAIL')
     major = ratio(errors['major'],len(reviewed))
     checks = source_checks(sources)
@@ -44,6 +45,7 @@ def decision(rows, sources, forms, cases):
     else:
         verdict, reason = 'Release', f"{len(reviewed)} nhãn đã kiểm, lỗi nặng 0, lỗi chính {major:.1%}."
     return dict(verdict=verdict,reason=reason,reviewed=len(reviewed),errors=dict(errors),
+                qc2_verdicts=dict(verdict_counts),
                 visual_reviewed=len(visual),visual_flagged=visual_flagged,
                 review_pending=sum(r['manual_verdict']=='REVIEW' for r in reviewed),
                 major_rate=major,qcd25_missing=len(checks['missing']),qcd25_rejected=len(checks['rejected']),

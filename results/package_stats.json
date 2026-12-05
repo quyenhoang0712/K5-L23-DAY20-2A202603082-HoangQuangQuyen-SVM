@@ -132,6 +132,7 @@
     ],
     "verified_types": {}
   },
+  "standard_source_candidates": 9,
   "models": {
     "mask2former": {
       "status": "ok",
@@ -165,7 +166,8 @@
       "road_curb": 12
     },
     "historical": 80,
-    "recheck": 46
+    "recheck": 46,
+    "recheck_pending": 45
   },
   "cases": {
     "prelabel_flag": 67,

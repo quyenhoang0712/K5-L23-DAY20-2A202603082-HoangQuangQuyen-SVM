@@ -44,3 +44,11 @@ Theo Hoàng Kim Chi, cả 4 thành viên đã tham gia gán độc lập và cù
 ## Clip riêng
 
 Tám clip riêng c01, c03–c07, c09, c10 nằm trong `cvat_export/private/BTSD_cNN_working.xml`. File là bản sao của `results/working_labels/cN/cN_remediated.xml` (CVAT for video 1.1, đã sửa hình học theo `results/final_qc/geometry_fix_log.csv`). TODO(người): đổi hậu tố `working` thành tên người gán của từng clip.
+
+## Export để nộp trên Drive lớp
+
+- **Gold c08:** mở job đã chỉnh trong task #37. Kiểm f8 của vạch R1, gộp vào cùng ID nếu xác nhận là một vạch. Lưu và dùng Actions → Export task dataset → CVAT for video 1.1. Giữ ZIP gốc của CVAT.
+- **Gold c02:** mở task của c02, kiểm đủ 20 frame đúng thứ tự. Nhập `c02/c02_gold.xml` bằng CVAT 1.1 vào task dành cho gold rồi export CVAT for video 1.1.
+- **8 clip riêng:** mở task cá nhân tương ứng và export nhãn. Nếu chưa có task, tạo task từ đúng thư mục 20 frame rồi nhập XML cùng clip trong `private/`.
+- **Bản gán độc lập:** từng người export từ task của mình. Đặt tên theo clip, round và người gán để đối chiếu. V0 lưu các bản trước khi áp dụng thay đổi guideline. V1 lưu từ lượt gán sau khi áp dụng quy tắc đã được duyệt.
+- Tắt Save images khi chỉ cần ZIP nhãn. Giữ ZIP gốc, frame và ảnh minh chứng trong Drive lớp có giới hạn quyền truy cập.

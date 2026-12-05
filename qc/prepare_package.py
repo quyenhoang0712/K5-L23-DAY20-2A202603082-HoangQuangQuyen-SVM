@@ -226,9 +226,12 @@ def prepare(root):
                  class_tracks=dict(sum((Counter(v) for v in clip_tracks.values()),Counter())),
                  overlaps=list(OVERLAP), private_clips=sorted({canonical(r['clip']) for r in private}),
                  sources=source_checks(source_rows),
+                 standard_source_candidates=sum(r['licence']=='Standard YouTube License'
+                                                for r in read_csv(root/'source_candidates.csv')),
                  models=json.loads((root/V4/'model_status.json').read_text(encoding='utf-8'))['status'],
                  qc2=dict(seed=SEED,sampled=len(private),by_class=dict(Counter(r['label'] for r in private)),
-                          historical=len(historical),recheck=len(flagged)),
+                          historical=len(historical),recheck=len(flagged),
+                          recheck_pending=sum(not r['recheck_verdict'].strip() for r in flagged)),
                  cases=dict(Counter(r['ec_kind'] for r in cases)),
                  historical_flags=dict(Counter(r['reason'] for r in read_csv(root/V4/'qc_flags.csv'))),
                  working_qc=dict(observations=summary['counts']['visible'], errors=summary['levels'].get('ERROR',0),

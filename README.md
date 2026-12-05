@@ -26,12 +26,12 @@ python -X utf8 qc/prepare_package.py
 python -X utf8 qc/prelabel_acceptance.py
 python -X utf8 qc/iaa_video.py
 python -X utf8 qc/gold_compare.py
-python -X utf8 qc/render_package.py --date 04/12/2026
+python -X utf8 qc/render_package.py --date 05/12/2026
 python -X utf8 -m unittest discover -s tests -v
 python -X utf8 qc/validate_package.py
 ```
 
-Validator trả 0 khi kiểm tra kỹ thuật đạt và liệt kê việc cần người xử lý. Lỗi cấu trúc hoặc kết quả sinh bị cũ trả 1. Tệp ảnh chỉ dùng nội bộ lớp học. Slide dùng chữ và bảng.
+Validator trả 0 khi kiểm tra kỹ thuật đạt và liệt kê việc cần người xử lý. Lỗi cấu trúc hoặc kết quả sinh bị cũ trả 1. Repo công khai lưu nhãn, mã kiểm tra và báo cáo. Giữ frame gốc, frame chuẩn hóa, contact sheet, ảnh minh chứng và ZIP CVAT trong Drive riêng của lớp. Cần các frame và ảnh minh chứng cục bộ để chạy validator đầy đủ. Slide dùng chữ và bảng.
 
 - [Exit ticket](exit_ticket.md) và [retro](retro.md) của Hoàng Kim Chi.
 

@@ -18,3 +18,9 @@ __pycache__/
 frames/
 frames_std/
 Lab_Day_20.html
+
+# Dữ liệu và bản xuất nội bộ lớp
+/contact_sheet.jpg
+/forms/evidence/
+/BTSD_*_CVAT*.zip
+/cvat_roundtrip/

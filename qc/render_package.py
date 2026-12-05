@@ -147,7 +147,7 @@ Chạy `python -X utf8 qc/iaa_video.py` và `python -X utf8 qc/gold_compare.py`.
     errors_text = (f"lỗi nặng {errors.get('heavy',0)} · lỗi chính {judgement['major_rate']:.1%} · lỗi nhẹ {errors.get('minor',0)}"
                    if checked else f'{TODO}: ghi lỗi nặng, chính và nhẹ sau khi reviewer kiểm')
     qcd = f"QCD-25 thiếu {judgement['qcd25_missing']}, cần loại {judgement['qcd25_rejected']} · QCD-26 slide dùng chữ, {TODO}: rà ảnh form · QCD-27 đạt"
-    risks = f"Hồ sơ nguồn thiếu ở {len(src['missing'])} clip. Có {q['recheck']} dòng thuộc tính cần rà lại và {judgement['unresolved_cases']} ca chưa chốt."
+    risks = f"Hồ sơ nguồn thiếu ở {len(src['missing'])} clip. Có {q['recheck_pending']} dòng thuộc tính lịch sử còn chờ rà và {judgement['unresolved_cases']} ca chưa chốt."
     source_types = ', '.join(f'{v} {k}' for k,v in src['verified_types'].items()) or f'{TODO}: xác nhận loại nguồn'
     save(root/'decision.md', f"""Nhóm: Bộ Tứ Siêu Đẳng · Guideline: v1 dự thảo · Ngày: {date} · Dữ liệu: {clips} clip / {frames} frame ({source_types})<br>
 Mẫu kiểm: {judgement['visual_reviewed']} đã rà ảnh · {checked}/60 nhãn được phân loại · {judgement['review_pending']} cần đối chiếu · {errors_text} · lỗi dữ liệu: {qcd}<br>
@@ -162,7 +162,12 @@ Mục 7 kiểm cỡ mẫu trước. Nếu đủ mẫu, kiểm lỗi nặng và d
 F1 trong memo là micro-F1 gộp lớp và clip của cặp ann1–ann2. Kappa là trung bình các giá trị xác định. ID switch cộng hai chiều. Nguồn: `results/gold_compare.json`, `results/iaa_video.json`, `results/package_stats.json`. Tạo lại bằng `python -X utf8 qc/render_package.py --date {date}`.
 """)
     by_class = ', '.join(f'{k} {v}' for k,v in q['by_class'].items())
+    std = stats['standard_source_candidates']
     src_line = f"Thiếu hồ sơ nguồn ở {len(src['missing'])}/{clips} clip."
+    source_provenance = (
+        f"Hoàng Kim Chi kiểm tra {std} video ứng viên dùng Standard YouTube License. "
+        "Mục 3 của đề yêu cầu nguồn hợp lệ. Cần loại các nguồn này và đối chiếu URL với clip trước khi cập nhật sổ nguồn."
+    )
     c8 = stats['clip_tracks']['c08']
     save(root/'final_report.md',f"""# Báo cáo Lab Day 20 Road/SVM · Bộ Tứ Siêu Đẳng
 
@@ -172,7 +177,7 @@ F1 trong memo là micro-F1 gộp lớp và clip của cặp ann1–ann2. Kappa l
 
 Có {clips} clip và {frames} JPG đã kiểm chiều rộng, thứ tự và SHA-256. QCD-27 đạt trên `frames_std/`. Xem `rename_map.csv` và `frame_map_assigned.csv`. Overlap là c02 và c08. c08 có {c8['lane']} track lane, {c8['road_curb']} road_curb và {c8.get('traffic_light',0)} đèn, {c8.get('traffic_sign',0)} biển. Ở c08 f9 và f16, vạch mòn và có xe che. Xem bằng chứng ở cột note trong sources.csv.
 
-{src_line} `start_time` dạng hh:mm:ss, tính từ chỉ số frame gốc với giả định trích 5 fps. Xem `sources.csv` và bảng thiếu cảnh.
+{src_line} {source_provenance} `start_time` dạng hh:mm:ss, tính từ chỉ số frame gốc với giả định trích 5 fps. Xem `sources.csv` và bảng thiếu cảnh.
 
 {table(('Cảnh','Đã xác minh','Yêu cầu','Thiếu'),[(r['scene'],r['verified'],r['required'],r['short']) for r in src['scenes']])}
 
@@ -188,7 +193,7 @@ Các thay đổi c02 và hai phương án c08 nằm trong [bản rà overlap](cv
 
 Working labels có {w['observations']} lượt nhãn visible và {w['errors']} lỗi tự động. V4 có {w['original_geometry_errors']} bản ghi `INVALID_GEOMETRY`. Căn cứ: `results/final_qc/findings.csv` và `results/package_stats.json`.
 
-QC2 mẫu mới: {q['sampled']} nhãn từ {len(stats['private_clips'])} clip riêng. Seed {q['seed']}. Phân lớp: {by_class}. Đã rà ảnh {judgement['visual_reviewed']}/{q['sampled']} dòng. Có {judgement['visual_flagged']} dòng có dấu hiệu cần sửa, ghi theo tiêu chí trong phiếu QC2. Đã phân loại {checked} dòng, trong đó {judgement['review_pending']} dòng cần đối chiếu. Mã LOCAL dùng để phân loại tạm vì chưa có bảng mã chi tiết của phiếu lớp. Phiếu lịch sử có {q['historical']} dòng. Lọc được {q['recheck']} dòng từng ghi PASS với thuộc tính mặc định. Xem `results/qc2_recheck.csv`. Tại c05 f5 track 19, ảnh đã được đối chiếu là đèn xanh, XML ghi unknown.
+QC2 mẫu mới: {q['sampled']} nhãn từ {len(stats['private_clips'])} clip riêng. Seed {q['seed']}. Phân lớp: {by_class}. Đã rà ảnh {judgement['visual_reviewed']}/{q['sampled']} dòng. Kết luận QC2: cần sửa nhãn. Trong {checked} dòng có {judgement['qc2_verdicts'].get('PASS',0)} PASS, {judgement['qc2_verdicts'].get('FAIL',0)} FAIL và {judgement['review_pending']} REVIEW. Có {errors.get('major',0)} lỗi chính trên {checked} nhãn ({judgement['major_rate']:.1%}), vượt ngưỡng 5%. Mã LOCAL dùng để phân loại tạm vì chưa có bảng mã chi tiết của phiếu lớp. Phiếu lịch sử có {q['historical']} dòng. Lọc được {q['recheck']} dòng từng ghi PASS với thuộc tính mặc định. Còn {q['recheck_pending']} dòng lịch sử chờ rà. Xem `results/qc2_recheck.csv`. Tại c05 f5 track 19, ảnh đã được đối chiếu là đèn xanh, XML ghi unknown.
 
 Nhật ký chỉnh hình học nằm ở `results/final_qc/geometry_fix_log.csv`. Các cờ V4 là tín hiệu kiểm tra. Một track có thể nhận nhiều cờ.
 
