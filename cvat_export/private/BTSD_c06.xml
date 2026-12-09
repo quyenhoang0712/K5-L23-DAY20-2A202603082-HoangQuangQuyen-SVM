@@ -179,71 +179,71 @@ other</values>
   </track>
   <track id="3" label="traffic_light" source="auto">
     <box frame="0" outside="0" occluded="0" keyframe="1" z_order="0" xtl="620.99" ytl="280.97" xbr="629.06" ybr="298.76">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="1" outside="0" occluded="0" keyframe="1" z_order="0" xtl="621.49" ytl="276.03" xbr="630.15" ybr="295.37">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="2" outside="0" occluded="0" keyframe="1" z_order="0" xtl="622.07" ytl="271.38" xbr="630.61" ybr="290.38">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="3" outside="0" occluded="0" keyframe="1" z_order="0" xtl="622.83" ytl="265.03" xbr="632.54" ybr="286.50">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="4" outside="0" occluded="0" keyframe="1" z_order="0" xtl="624.72" ytl="258.37" xbr="633.97" ybr="279.84">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="626.43" ytl="250.75" xbr="635.86" ybr="274.53">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="6" outside="0" occluded="0" keyframe="1" z_order="0" xtl="627.34" ytl="242.94" xbr="637.27" ybr="268.30">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="7" outside="0" occluded="0" keyframe="1" z_order="0" xtl="628.86" ytl="232.94" xbr="639.86" ybr="259.96">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="8" outside="0" occluded="0" keyframe="1" z_order="0" xtl="630.62" ytl="220.77" xbr="641.85" ybr="250.74">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="631.53" ytl="208.43" xbr="643.73" ybr="240.29">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="632.12" ytl="191.81" xbr="644.96" ybr="228.55">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="632.72" ytl="171.35" xbr="646.42" ybr="213.95">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="12" outside="0" occluded="0" keyframe="1" z_order="0" xtl="632.90" ytl="147.56" xbr="648.36" ybr="195.26">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="13" outside="0" occluded="0" keyframe="1" z_order="0" xtl="630.94" ytl="116.75" xbr="650.08" ybr="173.38">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="14" outside="0" occluded="0" keyframe="1" z_order="0" xtl="630.77" ytl="76.50" xbr="652.32" ybr="143.85">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="15" outside="0" occluded="0" keyframe="1" z_order="0" xtl="630.26" ytl="23.34" xbr="655.89" ybr="104.32">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="16" outside="0" occluded="0" keyframe="1" z_order="0" xtl="631.47" ytl="0.00" xbr="658.68" ybr="49.96">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">green</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="17" outside="1" occluded="0" keyframe="1" z_order="0" xtl="631.47" ytl="0.00" xbr="658.68" ybr="49.96">
@@ -673,14 +673,6 @@ other</values>
       <attribute name="group">other</attribute>
     </box>
   </track>
-  <track id="25" label="traffic_sign" source="auto">
-    <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="884.69" ytl="279.79" xbr="945.44" ybr="304.88">
-      <attribute name="group">other</attribute>
-    </box>
-    <box frame="6" outside="1" occluded="0" keyframe="1" z_order="0" xtl="884.69" ytl="279.79" xbr="945.44" ybr="304.88">
-      <attribute name="group">other</attribute>
-    </box>
-  </track>
   <track id="26" label="traffic_sign" source="auto">
     <box frame="5" outside="0" occluded="0" keyframe="1" z_order="0" xtl="642.65" ytl="410.15" xbr="709.03" ybr="427.45">
       <attribute name="group">other</attribute>
@@ -905,32 +897,6 @@ other</values>
       <attribute name="type">vehicle</attribute>
     </box>
   </track>
-  <track id="48" label="lane" source="auto">
-    <polyline frame="8" outside="0" occluded="0" keyframe="1" z_order="0" points="754.00,502.00;703.50,438.00;719.50,406.00">
-      <attribute name="position">R1</attribute>
-      <attribute name="style">solid</attribute>
-      <attribute name="color">white</attribute>
-      <attribute name="kind">single</attribute>
-    </polyline>
-    <polyline frame="9" outside="0" occluded="0" keyframe="1" z_order="0" points="790.00,534.00;722.50,454.00;646.50,406.00">
-      <attribute name="position">R1</attribute>
-      <attribute name="style">solid</attribute>
-      <attribute name="color">white</attribute>
-      <attribute name="kind">single</attribute>
-    </polyline>
-    <polyline frame="10" outside="0" occluded="0" keyframe="1" z_order="0" points="824.50,558.00;744.50,470.00;705.50,414.00">
-      <attribute name="position">R1</attribute>
-      <attribute name="style">solid</attribute>
-      <attribute name="color">white</attribute>
-      <attribute name="kind">single</attribute>
-    </polyline>
-    <polyline frame="11" outside="1" occluded="0" keyframe="1" z_order="0" points="824.50,558.00;744.50,470.00;705.50,414.00">
-      <attribute name="position">R1</attribute>
-      <attribute name="style">solid</attribute>
-      <attribute name="color">white</attribute>
-      <attribute name="kind">single</attribute>
-    </polyline>
-  </track>
   <track id="49" label="traffic_light" source="auto">
     <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="427.00" ytl="320.00" xbr="432.00" ybr="338.00">
       <attribute name="color">unknown</attribute>
@@ -980,14 +946,6 @@ other</values>
       <attribute name="group">other</attribute>
     </box>
     <box frame="10" outside="1" occluded="0" keyframe="1" z_order="0" xtl="186.01" ytl="415.58" xbr="367.76" ybr="445.10">
-      <attribute name="group">other</attribute>
-    </box>
-  </track>
-  <track id="56" label="traffic_sign" source="auto">
-    <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="352.75" ytl="282.38" xbr="370.65" ybr="292.54">
-      <attribute name="group">other</attribute>
-    </box>
-    <box frame="10" outside="1" occluded="0" keyframe="1" z_order="0" xtl="352.75" ytl="282.38" xbr="370.65" ybr="292.54">
       <attribute name="group">other</attribute>
     </box>
   </track>

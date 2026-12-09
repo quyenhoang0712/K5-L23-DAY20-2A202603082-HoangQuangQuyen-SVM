@@ -929,15 +929,15 @@ other</values>
   </track>
   <track id="47" label="traffic_light" source="auto">
     <box frame="9" outside="0" occluded="0" keyframe="1" z_order="0" xtl="881.00" ytl="334.00" xbr="902.00" ybr="360.00">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">red</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="10" outside="0" occluded="0" keyframe="1" z_order="0" xtl="877.00" ytl="324.00" xbr="923.00" ybr="360.00">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">red</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="11" outside="0" occluded="0" keyframe="1" z_order="0" xtl="890.00" ytl="317.00" xbr="915.00" ybr="354.00">
-      <attribute name="color">unknown</attribute>
+      <attribute name="color">red</attribute>
       <attribute name="type">vehicle</attribute>
     </box>
     <box frame="12" outside="1" occluded="0" keyframe="1" z_order="0" xtl="890.00" ytl="317.00" xbr="915.00" ybr="354.00">

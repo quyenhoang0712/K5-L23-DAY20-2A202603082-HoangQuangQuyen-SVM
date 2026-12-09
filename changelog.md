@@ -9,3 +9,4 @@
 
 - **v0 (04/12/2026):** 5 lớp lane, road_curb, drivable, traffic_light, traffic_sign. Dùng cho Round 1.
 - **v1 dự thảo (05/12/2026):** thêm 3 quy tắc từ CR-BTSD-01..03. Chỉ áp dụng chính thức quy tắc nào được coach duyệt.
+- **Rework nhãn (09/12/2026):** guideline không đổi. Nhãn được sửa theo v0 và các quy tắc v1 dự thảo, chi tiết trong [rework_log.csv](rework_log.csv) và [rework_plan.md](rework_plan.md).
